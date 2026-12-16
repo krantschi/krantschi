@@ -2,20 +2,20 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.github.com https://*.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none';">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Centrala">
-<meta name="theme-color" content="#f4f1ea">
+<meta name="theme-color" content="#f8f6ef">
 <title>Centrala</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
 /* Layout: ein Bildschirm, eine Liste. Oben die Karte zur Tageszeit, darunter der Tag als Spalte mit Zeit am Rand. */
 :root{
-  --bg:#f4f1ea; --card:#ffffff; --ink:#1b1d24; --ink-soft:#5f6370; --ink-faint:#9a9eab; --line:#e4e1d9; --raised:#f8f6f1;
+  --bg:#f8f6ef; --card:#ffffff; --ink:#1b1d24; --ink-soft:#5f6370; --ink-faint:#9a9eab; --line:#e4e1d9; --raised:#f8f6f1;
   --brass:#8a6420; --brass-tint:#f6efe0; --sky:#3f4ec2; --sky-tint:#ebedf9; --mint:#1e7a5a; --mint-tint:#e3f2ec; --rose:#a3343c; --rose-tint:#f9e8e9;
   --serif:ui-serif,"New York","Iowan Old Style",Palatino,Georgia,serif; --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   /* Namen, die übernommene Module erwarten */
@@ -713,6 +713,142 @@ body.zieht,body.zieht *{cursor:grabbing!important}
   .st-x{font-family:var(--serif); font-size:13.5px; line-height:1.5; color:var(--ink-soft)}
   .st-x mark{background:rgba(227,178,95,.28); color:var(--ink); border-radius:3px; padding:0 2px}
 
+
+:root,:root[data-theme=light]{--bg:#f8f6ef;--ink:#202a26;--ink-soft:#505e57;--ink-faint:#67736c;--wood:#133f32;--sage:#e6ebdd;--brass:#93611b;--sky:#195843;--mint:#16563e;--sky-tint:var(--sage);--raised:#f2eee3;--line:#deded3;--serif:Georgia,'Iowan Old Style',serif}
+:root[data-theme=dark]{--wood:#addfc4;--sage:#243b33}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--wood:#addfc4;--sage:#243b33}}
+h1,h2,h3,.vhead h3{font-family:var(--serif);color:var(--wood);letter-spacing:-.025em}
+.vhead{display:flex;align-items:center;gap:8px;margin:14px 0 7px;min-width:0}
+.vhead h3{flex:1;font-size:23px;line-height:1.2}
+.vhead.main{margin:6px 0 12px}.vt{text-align:left;flex:1;color:var(--wood)}.vt small{letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:600}.vt h1{font-size:clamp(34px,10vw,48px);line-height:1.15}.arrow{width:38px;min-height:42px;font-size:26px;color:var(--wood)}
+#blick-woche .vt h1{font-size:clamp(23px,6.6vw,35px)}
+.rail{display:grid;grid-template-columns:repeat(7,1fr);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.rail button{display:grid;gap:3px;justify-items:center;position:relative;padding-bottom:6px}
+.rail small{color:var(--wood);font-weight:500}.rail span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:16px}.rail .sel span,.segb[aria-pressed=true],.btn.primär,.eingabe button,.chip.chosen,.erkannt .chip.chosen{background:var(--wood);color:var(--bg)}
+.rail .dot:after{content:'';position:absolute;bottom:0;height:4px;width:4px;background:var(--brass);border-radius:100%}
+.mode{display:flex;background:var(--raised);border-radius:11px;width:100%;margin:6px 0 12px}.mode button{flex:1;padding:0 3px;border-radius:9px;min-height:35px;font-weight:550}
+.readbar{display:flex;gap:11px;align-items:center;width:100%;justify-content:space-between;padding:11px 14px;background:var(--raised);border-radius:10px;text-align:left;margin:12px 0;font-weight:500}
+.readbar span,.left{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}.readbar small{color:var(--wood)}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.tile{border:1px solid var(--line);border-radius:10px;text-align:left;display:flex;align-items:center;gap:6px;padding:8px 6px;min-height:55px;overflow-wrap:anywhere;font-size:13px;font-weight:550}
+.tile span{font-size:18px;color:var(--wood)}.tile small,.weekbutton small{display:block;color:var(--ink-soft);font-weight:400;margin-top:2px}.Hardline{border-color:var(--wood)}.Softline{border-color:var(--brass)}.tile.checked{background:var(--sage)}.six .chip{grid-column:1/-1}.rituals{border-top:1px solid var(--line);padding-top:7px;margin-top:18px}.btn.leise{color:var(--wood)}
+.flat,#liste,.flat .zeile,#liste .zeile,.zeile>.inhalt{background:var(--bg);border-radius:0}.flat,#liste{border-width:0 0 1px;margin-bottom:12px}.zeile .zeit.leer{display:none}.zeile.prio .ck{border-color:var(--wood)}.zeile .star{font-size:21px;color:var(--ink-faint);min-width:30px;min-height:34px}.prio .star{color:var(--brass)}.zeile>.inhalt{gap:7px;padding-right:2px;padding-left:4px;width:calc(100% + 22px)}
+.tabs button{font-size:12px;border-top:2px solid transparent;border-radius:0;min-height:46px}.tabs button[aria-current=page]{border-color:var(--wood);color:var(--wood);font-weight:600}
+.erkannt{max-height:27dvh;overflow:auto}.erkannt .chip{min-height:33px;font-size:13px;padding:4px 10px;color:var(--wood);background:var(--sage)}.preview{width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.unten:has(#neu:focus) .tabs{display:none}.app{padding-bottom:205px}
+.goalPanel{background:var(--sage);padding:10px 14px;border-radius:13px;margin:12px 0}.goalPanel .vhead{margin:0}.goalPanel h3{font-size:19px}
+.weeklist .weekcell,.weekbutton{display:flex;align-items:center;gap:9px}.weekbutton{flex:1;text-align:left;min-width:0;min-height:54px}.weekbutton>b{color:var(--wood);width:50px}.weekbutton .left b{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-weight:550}.current .weekbutton>b{text-decoration:underline;text-underline-offset:5px}
+.meter{width:18%;height:7px;border-radius:4px;background:linear-gradient(to right,#93b396 var(--load),var(--line) var(--load))}
+.weekgrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(90px,1fr));overflow:auto;gap:6px}.weekgrid .weekcell{background:var(--raised);padding:6px;border-radius:9px}.weekgrid .weekbutton{min-height:38px}.event{padding:7px;background:var(--card);border-radius:8px;font-size:13px;width:100%;text-align:left;overflow-wrap:anywhere;margin-bottom:5px}.event small{display:block;color:var(--wood)}.event.done{text-decoration:line-through}
+.reader.blatt{max-width:860px;width:100%;max-height:96dvh}.readingGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin:15px 0}.textPart p{font-family:var(--serif);line-height:1.6;overflow-wrap:anywhere}.textPart small{font:600 13px var(--ui);color:var(--wood)}.textPart .chip{display:inline-flex;margin:5px 5px 5px 0}.manage .left,.editor .left{min-height:42px}
+@media(min-width:900px){body[data-blick=woche] .app{max-width:1000px}.weeklist,.goalPanel{max-width:760px;margin-inline:auto}}
+@media(max-width:360px){.app{padding-inline:11px}.tabs button{padding-inline:4px}.tile{font-size:12px}.vhead h3{font-size:20px}}
+
+.areas{display:flex;width:100%;gap:3px;margin:0 0 10px;flex-wrap:wrap}
+.areas button{flex:1 0 auto;min-height:36px;border-radius:9px;font-size:clamp(11px,3.3vw,13px);padding:4px 5px;color:var(--ink-soft);font-weight:500}
+.areas button[aria-pressed=true]{background:var(--sage);color:var(--wood);font-weight:650}
+.erkannt .areas{margin:0}.areas.pick button{border:1px solid var(--line);background:var(--card)}.areas.pick button[aria-pressed=true]{border-color:var(--wood);background:var(--sage)}
+.zeile .tx small .areaName{color:var(--wood);font-weight:600}
+
+:root{--side:0px;--kb:0px;--terracotta:#9c4d33;--blue:#466487}
+html{scroll-padding-bottom:180px}
+body{padding-top:env(safe-area-inset-top,0px);-webkit-tap-highlight-color:transparent}
+button,a,summary{touch-action:manipulation}
+button{overflow-wrap:anywhere}
+body .app{max-width:740px;padding:12px max(16px,env(safe-area-inset-right)) calc(190px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.blick{min-width:0}
+.vhead.main{gap:0;align-items:center;margin-bottom:8px}
+.vt{min-width:0}.vt small{letter-spacing:.085em;font-size:10.5px}
+.vt h1,.kopf h1{font-size:36px;font-weight:600;line-height:1.15}
+#blick-woche .vt h1{font-size:clamp(21px,5.8vw,33px)}
+.settingsButton,.arrow{width:44px;min-height:44px;flex-shrink:0;display:grid;place-items:center}
+.settingsButton svg{width:21px;height:21px}
+.kopf{align-items:center;gap:6px;margin-top:6px}.kopf h1{flex:1}
+.kopf .datum{font-size:12px}
+.tool4{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tool4 .chip{min-height:40px;padding:6px 9px;border:0;background:transparent;color:var(--wood);font-weight:550}
+.tool4 .chip:first-child{padding-left:0}.tool4 .chip:last-child{margin-left:auto;background:var(--sage);border-radius:11px}
+.choose4,.choiceSoft{display:grid;gap:6px}.pick4{display:block;width:100%;text-align:left;padding:11px 6px;min-height:46px;border-bottom:1px solid var(--line)}
+.softTitle{margin:18px 0}.fold4{padding:10px 0;margin:6px 0;border-block:1px solid var(--line)}
+.fold4 summary{color:var(--wood);cursor:pointer;padding:9px 0;font-weight:550}
+.rail{margin-bottom:4px;padding-bottom:7px}.rail button{min-height:50px}
+.vhead h3{font-size:22px}.dayMain,.daySide{min-width:0}
+.readbar{min-height:48px;margin:6px 0 14px;background:var(--raised);color:var(--wood)}
+.six{gap:6px}.tile{min-height:57px;font-size:13px;font-weight:500;line-height:1.25}.tile small{font-size:10px}.tile span{flex:none}
+.tile.Hardline,.tile.Softline{border-color:var(--line)}.tile.Hardline small{color:var(--wood);font-weight:650}.tile.Softline small{color:var(--brass)}
+.rituals{flex-wrap:wrap;justify-content:space-between;gap:3px}.rituals button{font-size:13px}
+.zeile .tx b{font-size:16px}.zeile .star,.zeile .play{min-height:40px;min-width:32px}.zeile .ck{position:relative}.zeile .ck:after{content:'';position:absolute;inset:-9px}
+.zeile .tx small .areaName{font-weight:500}.zeile.home4 .areaName{color:var(--terracotta)}.zeile.work4 .areaName{color:var(--blue)}
+.zeile .zeit{width:42px}
+.zeile>.inhalt{margin:0;padding:4px 0;width:100%;gap:8px}.zeile{padding:1px 5px}
+.zeile .tx{min-height:44px}
+.unten{bottom:var(--kb);padding-top:6px;box-shadow:0 -9px 24px -24px #21382b}
+.tabs{margin-top:5px}.tabs button{flex:1;min-height:49px;justify-content:center}
+.tabs button[aria-current=page]{font-weight:650}
+#deskCfg,#deskCC,.wordmark4{display:none}
+.eingabe input{height:46px;font-size:16px}.eingabe button{width:46px;height:46px}
+.erkannt{max-height:min(230px,30dvh);overscroll-behavior:contain}
+.erkannt .chip,.erkannt .areas button{min-height:38px}
+.blatt,.blatt.hoch{max-height:calc(94dvh - env(safe-area-inset-top));overscroll-behavior:contain}
+.blatt h3{font:600 23px var(--serif)}.blatt .btn,.gk,.ccd,.chip,.segb{min-height:42px}
+.editor input,.editor textarea,.editor select,.frage textarea,textarea.ta{font-size:16px}
+.cc{max-width:720px;margin:10px auto}.ccp{grid-template-columns:repeat(3,minmax(0,1fr))}.ccd{font-size:12px;line-height:1.25}
+.assign4{padding:10px 0}.assign4>.left{min-height:36px}.assignDays{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.assignDays button{height:44px;font-size:13px;border-radius:8px;background:var(--raised)}
+.assignDays .current,.calHead.current{color:var(--bg);background:var(--wood)}
+.areaBoard{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.areaTask{display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--line)}.areaTask .left{min-height:46px}.crossed{text-decoration:line-through;opacity:.65}
+.calendar4{display:grid;grid-template-columns:43px repeat(var(--days),minmax(96px,1fr));overflow:auto;max-height:68dvh;isolation:isolate;border-block:1px solid var(--line);overscroll-behavior-x:contain}
+.calHead,.calTime{display:grid;place-items:center;min-height:44px;font-size:13px;position:sticky;top:0;background:var(--raised);z-index:3}
+.calTime{left:0;top:auto;background:var(--bg);align-items:start;padding-top:10px;color:var(--ink-soft);font-size:11px;z-index:2;border-top:1px solid var(--line)}
+.calSlot{display:flex;flex-direction:column;min-width:0;border-left:1px solid var(--line);border-top:1px solid var(--line);min-height:52px;padding:2px;gap:2px}
+.calEvent{padding:5px 6px;border-radius:6px;background:var(--sage);border-left:3px solid var(--wood);text-align:left;min-height:44px;font-size:13px;line-height:1.25}
+.calEvent small{display:block;font-size:11px}.calEvent.a0{border-color:var(--terracotta);background:color-mix(in srgb,var(--terracotta) 9%,var(--bg))}
+.calEvent.a1{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--bg))}
+.calEvent.a3{border-color:var(--brass);background:var(--raised)}
+.calAdd{flex:1;min-height:44px;color:var(--ink-faint)}.calEvent+.calAdd{min-height:27px}
+.calAdd:hover,.pick4:hover,.assignDays button:hover{background:var(--sage);color:var(--wood)}
+#blick-gebet .gk:first-child{font-family:var(--serif);font-size:22px;background:var(--sage);color:var(--wood);padding-block:20px}
+.gk{min-height:56px}.textPart{min-width:0}.textPart p{white-space:pre-line}
+#blick-horizont .readbar{background:var(--sage);font-weight:600}
+@media(min-width:960px){
+ :root{--side:clamp(184px,16vw,244px)}
+ body{padding-left:var(--side)}
+ body .app,body[data-blick=woche] .app{max-width:1240px;padding:32px 4vw 160px}
+ .blick:not(#blick-tag):not(#blick-woche),#blick-tag:has(.jetzt),#blick-woche:has(.cc){max-width:790px;margin:auto}
+ .unten{left:var(--side);border:0;padding:20px 4vw;background:linear-gradient(transparent,var(--bg) 20%);box-shadow:none}
+ .unten .in{max-width:840px;margin:auto}.unten.ohne-eingabe{padding:0}
+ .tabs,.unten:has(#neu:focus) .tabs{position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;gap:5px;background:var(--raised);margin:0;padding:32px 16px 21px;border-right:1px solid var(--line);justify-content:flex-start;overflow:auto}
+ .tabs button,.tabs button[aria-current=page]{flex:none;min-height:46px;padding:0 12px;gap:13px;border:0;flex-direction:row;justify-content:flex-start;font-size:15px;color:var(--ink-soft);border-radius:10px}
+ .tabs button[aria-current=page],.tabs button:hover{background:var(--sage);color:var(--wood)}
+ .tabs .wordmark4{display:block;font:600 28px var(--serif);color:var(--wood);padding:4px 12px 32px;letter-spacing:-.04em}
+ #deskCfg,#deskCC{display:flex;font-size:14px}#deskCC{margin-top:auto;border-top:1px solid var(--line);border-radius:0}
+ .settingsButton{display:none}.vt h1,.kopf h1{font-size:44px}
+ .dayGrid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(320px,1fr);gap:clamp(18px,3vw,54px);align-items:start}
+ .daySide{padding-left:clamp(14px,2vw,32px);border-left:1px solid var(--line)}
+ .dayMain>.vhead:first-child,.daySide>.vhead:first-child{margin-top:6px}
+ .tool4{gap:15px}.tool4 .chip{font-size:14px}.weeklist,.goalPanel{max-width:none}.weeklist .weekcell{padding:6px}.meter{width:23%}
+ .rail span{height:40px;width:40px}.rail button:hover span{box-shadow:0 0 0 1px var(--wood)}
+ .eingabe input{box-shadow:0 5px 18px #192c2110;height:50px}.erkannt:not(:empty){background:var(--bg);padding:6px}.erkannt .areas{width:auto}
+ .ccp{grid-template-columns:repeat(6,1fr)}.ccd{padding:3px}
+ .calendar4{max-height:calc(100dvh - 360px);min-height:330px}.calSlot{min-height:62px}
+ .calHead{font-size:14px}.calAdd:empty:hover:after{content:'+'}
+ .toast{left:calc(50% + var(--side)/2)}
+ #blick-gebet .liste.gebet{display:grid;grid-template-columns:1fr 1fr}.gk:first-child,.gk.statisch{grid-column:1/-1}
+ #blick-gebet .gk:nth-child(2n+3){border-right:1px solid var(--line)}
+}
+@media(max-width:959px){
+ .unten:has(#neu:focus){padding-bottom:8px}
+ body:has(.blatt-ov) .unten{visibility:hidden}
+ #blick-tag .rail{touch-action:pan-y}
+ .app .tool4 .chip{font-size:12px;min-height:44px}
+ .tool4{gap:3px}.tool4 .chip:last-child{padding-inline:7px}
+ .blatt input,.blatt textarea,.blatt select,.app textarea,.app input,.app select{font-size:16px!important}
+ .reader.blatt{max-height:95dvh}
+ .reader .vhead{gap:1px}.reader .vhead h3{font-size:18px}
+ .reader .akt{gap:5px;flex-wrap:wrap}
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--terracotta:#e8a189;--blue:#95b9de}}
+:root[data-theme=dark]{--terracotta:#e8a189;--blue:#95b9de}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -725,14 +861,15 @@ body.zieht,body.zieht *{cursor:grabbing!important}
   <div id="angelus" hidden></div>
 </div>
 <div class="unten"><div class="in">
-  <form class="eingabe" id="form" autocomplete="off"><input id="neu" type="text" placeholder="Vorhaben … z. B. „Angebot morgen 15:00 !“" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" aria-label="Neues Vorhaben"><button type="submit" aria-label="Hinzufügen">+</button></form>
+  <form class="eingabe" id="form" autocomplete="off"><input id="neu" type="text" placeholder="Aufgabe hinzufügen …" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" aria-label="Neues Vorhaben"><button type="submit" aria-label="Hinzufügen">+</button></form>
   <div class="erkannt" id="erkannt" aria-live="polite"></div>
-  <nav class="tabs" aria-label="Blicke">
-    <button type="button" data-blick="tag" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Tag</button>
+  <nav class="tabs" aria-label="Navigation"><div class="wordmark4">Centrala</div>
+    <button type="button" data-blick="tag" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Heute</button>
     <button type="button" data-blick="woche"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Woche</button>
-    <button type="button" data-blick="horizont"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>Horizont</button>
+    <button type="button" data-blick="horizont"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>Kompass</button>
     <button type="button" data-blick="gebet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6 9h12"/></svg>Gebet</button>
-    <button type="button" data-blick="mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mehr</button>
+    <button type="button" id="deskCC">Command Center</button>
+    <button type="button" id="deskCfg">Einstellungen</button>
   </nav>
 </div></div>
 <button type="button" class="fab" id="fab" aria-label="Vorhaben hinzufügen">+</button>
@@ -742,7 +879,7 @@ body.zieht,body.zieht *{cursor:grabbing!important}
 'use strict';
 /* ===== kern.js ===== */
 /* ===================== KERN: Werkzeuge, Speicher, Verschlüsselung, Dialoge ===================== */
-const APP_VERSION="2026-11-02-centrala2f";
+const APP_VERSION="4.0";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -1175,7 +1312,7 @@ async function ladeKalender(force){
 let items=[], log={}, tage={}, privat={}, vision={stern:[],jahr:[],quartal:[]}, schatz=[], archiv=[];
 function ladeAlles(){
   items=(read(K.items,{all:[]})||{}).all||[]; log=read(K.log,{}); tage=read(K.tage,{}); privat=read(K.privat,{});
-  vision=Object.assign({stern:[],jahr:[],quartal:[]},read(K.vision,{})); schatz=read(K.schatz,[]); archiv=read(K.archiv,[]); cfg=read(K.cfg,cfg||{}); ladeIdeen();
+  vision=Object.assign({stern:[],jahr:[],quartal:[]},read(K.vision,{})); schatz=read(K.schatz,[]); archiv=read(K.archiv,[]); cfg=read(K.cfg,cfg||{}); ladeIdeen();items.filter(x=>x.habit&&!x.weg&&!x.pause).slice(6).forEach(h=>h.pause=today);
 }
 const saveItems=()=>write(K.items,{all:items});
 const saveLog=()=>write(K.log,log);
@@ -1190,8 +1327,8 @@ function delItem(id){ items=items.filter(x=>x.id!==id); Object.keys(log).forEach
 const byId=id=>items.find(x=>x.id===id);
 
 // Fällt ein wiederkehrendes Vorhaben auf den Tag D?
-function faelltAuf(it,D){
-  if(!it.rep) return it.day===D;
+function faelltAuf(it,D){ if(it.breaks?.some(([a,b])=>D>=a&&D<b))return false;
+  if(it.habit&&level(it)==='Mainline'&&tagText(D,'low'))return false;if(!it.rep) return it.day===D;
   if(!it.day||D<it.day) return false; if(it.bis&&D>it.bis) return false;
   const r=it.rep, n=Math.max(1,r.n||1);
   if(r.f==='d'){ const diff=Math.round((vonYmd(D)-vonYmd(it.day))/864e5); return diff%n===0; }
@@ -1207,7 +1344,7 @@ function setzeErledigt(it,D,val){
   else { it.done=!!val; it.doneAt=val?new Date().toISOString():null; saveItems(); }
 }
 function setzeAusgelassen(it,D){ log[D]=log[D]||{}; if(log[D][it.id]==='miss') delete log[D][it.id]; else log[D][it.id]='miss'; saveLog(); }
-const habits=()=>items.filter(x=>x.habit&&!x.weg);
+const habits=()=>activeAll().slice(0,6);
 const tagesListe=D=>items.filter(x=>!x.habit&&x.kind!=='goal'&&!x.weg&&(x.text||'').trim()&&faelltAuf(x,D));
 const ohneTag=()=>items.filter(x=>!x.habit&&x.kind!=='goal'&&!x.weg&&(x.text||'').trim()&&!x.day);
 const ueberfaellig=()=>items.filter(x=>!x.habit&&x.kind!=='goal'&&!x.rep&&!x.weg&&!x.done&&(x.text||'').trim()&&x.day&&x.day<today);
@@ -1216,18 +1353,18 @@ function kette(it){ // Tage am Stück, von heute bzw. gestern rückwärts
   for(let g=0; g<3650; g++){ if(!faelltAuf(it,d)){ d=addDays(d,-1); if(d<it.day) break; continue; } if(istErledigt(it,d)) n++; else break; d=addDays(d,-1); }
   return n;
 }
-function habitQuote(it,tageN){ let ok=0, soll=0; for(let i=0;i<tageN;i++){ const d=addDays(today,-i); if(d<it.day) break; if(!faelltAuf(it,d)) continue; soll++; if(istErledigt(it,d)) ok++; } return {ok,soll}; }
+function habitQuote(it,tageN){ let ok=0, soll=0; for(let i=0;i<tageN;i++){ const d=addDays(today,-i); if(d<it.day) break; if(!faelltAuf(it,d)||d===today&&!istErledigt(it,d)&&!istAusgelassen(it,d)) continue; soll++; if(istErledigt(it,d)) ok++; } return {ok,soll}; }
 const wochenZiele=W=>items.filter(x=>x.kind==='goal'&&x.week===W&&!x.weg);
 
 // Tagestexte: tage (mitwandernd) und privat (nur dieses Gerät, verschlüsselbar)
-const TAGE_KEYS=['absicht','wins','vorsatz','stand','geschlossen','morgenFertig'];
+const TAGE_KEYS=['absicht','wins','vorsatz','stand','geschlossen','morgenFertig','low','readDone','bonus'];
 function tagText(D,k){ const q=TAGE_KEYS.includes(k)?tage:privat; return (q[D]&&q[D][k]!==undefined)?q[D][k]:''; }
 function setTagText(D,k,v){ const q=TAGE_KEYS.includes(k)?tage:privat; q[D]=q[D]||{}; if(v===''||v===null||v===undefined) delete q[D][k]; else q[D][k]=v; if(!Object.keys(q[D]).length) delete q[D]; if(q===tage) saveTage(); else savePrivat(); }
 
 // Aufräumen: Erledigtes von früher wandert ins Archiv, Haken älterer Tage bleiben
 function aufraeumen(){
   const grenze=addDays(today,-14); let geaendert=false;
-  items=items.filter(x=>{ if(!x.rep&&x.done&&x.day&&x.day<grenze&&x.kind!=='goal'){ archiv.unshift({text:x.text,day:x.day,doneAt:x.doneAt,labels:x.labels}); geaendert=true; return false; } return true; });
+  items=items.filter(x=>{ if(!x.rep&&x.done&&x.day&&x.day<grenze&&x.kind!=='goal'){ archiv.unshift({text:x.text,area:areaOf(x),day:x.day,doneAt:x.doneAt,labels:x.labels}); geaendert=true; return false; } return true; });
   if(geaendert){ archiv=archiv.slice(0,400); saveItems(); write(K.archiv,archiv); }
 }
 
@@ -1302,40 +1439,348 @@ function phase(){ const h=new Date().getHours(); if(state.ritual) return state.r
 function renderAlles(){
   document.body.dataset.blick=state.blick;
   $$('.blick').forEach(b=>b.classList.toggle('an',b.id==='blick-'+state.blick));
-  $$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.blick===state.blick?'page':'false'));
+  $$('.tabs button[data-blick]').forEach(b=>b.setAttribute('aria-current',b.dataset.blick===state.blick?'page':'false'));
   if(state.blick==='tag') renderTag(); else if(state.blick==='woche') renderWoche(); else if(state.blick==='horizont') renderHorizont(); else if(state.blick==='gebet') renderGebet(); else if(state.blick==='mehr') renderMehr();
-  const u=$('.unten'); if(u) u.classList.toggle('ohne-eingabe',state.blick!=='tag'&&state.blick!=='woche');
-  fokusPille();
+  const u=$('.unten'); if(u) u.classList.toggle('ohne-eingabe',(state.blick!=='tag'&&state.blick!=='woche')||(state.blick==='woche'&&!!state.cc)||(state.blick==='tag'&&['morgen','abend'].includes(state.ritual)));
+  fokusPille();if($("#neu").value)eingabeLesen();else if(state.quick===undefined)$("#erkannt").replaceChildren();
 }
-function zeige(k){ state.blick=k; window.scrollTo({top:0}); renderAlles(); }
+function zeige(k){ if(state.blick!==k){if(k!=='woche')state.cc=null;overrides={};state.labelFilter=null;state.quick=undefined;state.goal=null}state.blick=k; window.scrollTo({top:0}); renderAlles(); }
 
+
+function smart(raw,opt={}){
+ const base=opt.heute||today, now=opt.jetztMin??nowMin();
+ const words='null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf'.split(' ');
+ let s=raw.trim().replace(/\s+/g,' '),day,at,dur,kind='',slot='',pool,choices=[],relative=false;
+ const quoted=[];s=s.replace(/["„“]([^"“”]+)["“”]/g,m=>' §§'+(quoted.push(m)-1)+'§§ ');
+ s=s.replace(/(\d)(uhr)\b/gi,'$1 Uhr').replace(/\b([01]?\d|2[0-3])h([0-5]\d)\b/g,'$1:$2').replace(/\b([01]?\d|2[0-3]):([0-5]\d)\s*[-–]\s*(\d{1,2})(?![\d:])/g,'$1:$2-$3:00');
+ s=s.replace(/\b(?:morgen|heute) (?:in der )?früh\b/gi,m=>m.split(' ')[0]+' früh')
+ .replace(/\b(?:um )?(halb|viertel vor|viertel nach) (eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)\b/gi,(_,w,n)=>w+' '+words.indexOf(n.toLowerCase()))
+ .replace(/\b(eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf) (?=uhr\b)/gi,(_,n)=>words.indexOf(n.toLowerCase())+' ');
+ const fixes={morgn:'morgen',morgne:'morgen',mrogen:'morgen',morgem:'morgen',morn:'morgen',morgwn:'morgen',morgnen:'morgen',übermorgn:'übermorgen',uebermorgn:'übermorgen',heut:'heute',hute:'heute',heuet:'heute',abnd:'abends',abnds:'abends',fruh:'früh',mont:'montag',montg:'montag',trainiern:'trainieren',viertl:'viertel',halbw:'halb'};
+ s=s.replace(/(?<![\p{L}@#])[\p{L}]+(?!\p{L})/gu,w=>Object.hasOwn(fixes,w.toLowerCase())?fixes[w.toLowerCase()]:w)
+ .replace(/\bn woche\b/gi,'nächste Woche').replace(/\b(?:ne|eine) halbe (?:std|stunde)\b/gi,'30 min').replace(/\b(?:eineinhalb|anderthalb) (?:std|stunden?)\b/gi,'90 min')
+ .replace(/\b\d{1,2}(?::\d\d)?\s*(?:uhr)?[, ]+(?:nein|doch|besser|lieber)[, ]+(?=\d)/gi,'')
+ .replace(/\b(um|halb|viertel (?:nach|vor)|gegen|bis|ab) (eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)\b/gi,(_,w,n)=>w+' '+words.indexOf(n.toLowerCase()))
+ .replace(/\b(mo|di|mi|do|fr|sa|so)\.?(?=\s|$)/gi,(m,k,i,a)=>k.toLowerCase()==='so'&&!/^so\.? \d/i.test(a.slice(i))&&!/am $/i.test(a.slice(0,i))?m:WDN[['','mo','di','mi','do','fr','sa','so'].indexOf(k.toLowerCase())])
+ .replace(/\b(?:jede woche|immer) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)/gi,'jeden $1');
+ function take(re,fn){s=s.replace(re,(...a)=>fn(...a)===false?a[0]:' ').replace(/\s+/g,' ').trim()}
+ take(/\bin (\d+(?:[.,]\d+)?|einer|ner|einem|zwei|drei|einer halben) *(minuten?|min|std|stunden?|h)\b/i,(_,n,u)=>{
+ const z=Number(n.replace(',','.'))||({'zwei':2,'drei':3,'einer halben':.5}[n.toLowerCase()]||1);
+ const t=now+Math.round(z*(/^m/i.test(u)?1:60)); if(t>525600)return false;day=addDays(opt.real||base,Math.floor(t/1440));at=t%1440;relative=true});
+ take(/\b(?:irgendwann|später|ohne (?:tag|datum)|eingang|inbox)\b/i,()=>{day=null});
+ take(/\b(diese|nächste) woche\b(?! (?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))/i,(_,w)=>{pool=addDays(wochenStart(base),/^n/i.test(w)?7:0);day=null});
+ s=s.replace(/\bnächste woche (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b/i,(_,n)=>{day=addDays(wochenStart(base),6+WDN.map(x=>x.toLowerCase()).indexOf(n.toLowerCase()));return ' '});
+ s=s.replace(/\bheute morgen\b/gi,'heute morgens').replace(/\b([01]?\d|2[0-3]) *uhr *bis /gi,'$1 bis ');
+ s=s.replace(/\b(?:morgen|heute|übermorgen)\s+(?=\d\d?\.\d\d?\.(?:\d{4})?(?:\s|$))/i,'');
+ s=s.replace(/\b(h(?:eute)?|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (?:um )?(\d\d?)\s*[-–] *(\d\d?):(\d\d)\b/gi,'$1 $2:00-$3:$4');
+ let pm=false,am=false;
+ take(/(?:^|\s)(nach der arbeit|vor dem schlafen|früh(?:s)?|frueh|(?:am )?vormittags?|(?:am )?nachmittags?|(?:am )?abends?|morgens|am morgen|mittags?|nachts?)(?=\s|$|[,!.])/i,(_,w)=>{
+ slot=w.toLowerCase().replace(/^am /,'');pm=/abend|nachmittag|arbeit|schlafen/.test(slot);am=/morg|fr|vormitt/.test(slot)});
+ take(/\b(?:von )?(\d{1,2})(?:[:.](\d\d))? *(?:uhr *)?bis *(\d{1,2})(?:[:.](\d\d))? *(?:uhr)?(?=\s|$|,)/i,(_,a,m,b,n)=>{
+ if(+a>23||+b>23||+m>59||+n>59)return false;
+ let x=+a*60+Number(m||0),y=+b*60+Number(n||0);
+ if((pm||!am&&+a>=1&&+a<=6&&+b<=7)&&y<720){x+=720;y+=720}
+ if(y<=x)return false;at=x;dur=y-x});
+ take(/\b(bis|ab|gegen|ca\.?)\s+(?=(?:um )?(?:\d|halb|viertel|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|heute|morgen|übermorgen))/i,(_,k)=>{kind=/bis/i.test(k)?'Bis':/^ab/i.test(k)?'Ab':'Ca.'});
+ s=s.replace(/\b(?:um )?(halb|viertel vor|viertel nach) (\d{1,2})\b/i,(_,w,n)=>{let h=+n;if(h<1||h>24)return _;let t=h*60+({halb:-30,'viertel vor':-15,'viertel nach':15}[w.toLowerCase()]);if(t<60&&!am)t+=720;return 'um '+Math.floor(t/60)+':'+pad(t%60)})
+ .replace(/\b(\d{1,2}) *[-–] *(\d{1,2})(?=\s|$)(?!\s*(?:uhr|min|std|h|liter|kg|seiten)\b)/i,(m,a,b)=>+a<24&&+b<=23&&+b>+a&&(/montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|morgen|heute/i.test(s)||slot)?m+' Uhr':m)
+ .replace(/\b([01]?\d|2[0-3])\.([0-5]\d)(?![.\d]|\s*uhr)(?=\s|$)/i,(m,h,n)=>+n>12||n==='00'?h+':'+n:m)
+ .replace(/\b([01]?\d|2[0-3])([0-5]\d)\b(?!\s*(?:€|euro|km|g|ml|stück))/i,(m,h,n,i,a)=>/^(19|20)\d\d$/.test(m)&&!slot&&!/um $/i.test(a.slice(0,i))&&!/montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|morgen|heute/i.test(a)?m:/(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|morgen|heute|um) /i.test(a)||slot||!i?h+':'+n:m);
+ if(!relative&&at==null)take(/(?:^|\s)(um )?(\d{1,2})(?::(\d\d))? *(uhr)?(?=\s|$|[!,])(?!\s*(?:bis|min|std|h|liter|kg|eier|kilo|bücher|seiten|pakete|äpfel|flaschen|stück|personen|leute|brötchen|km|ml|g|tage|wochen|mal|stunden?|€|euro)\b)/i,(m,um,h,mi,u,i,a)=>{
+ if(/(?:von|alle|in|jeden) $/i.test(a.slice(0,i+1))||/[-–]/.test(a[i+m.length]||''))return false;
+ if(!um&&!mi&&!u&&!kind&&!slot&&!/(?:heute|morgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) $/i.test(a.slice(0,i+1)))return false;
+ if(+h>23||+mi>59)return false;
+ if(!um&&!mi&&!u&&!kind&&!slot&&+h<=6&&!/^\s*(?:uhr|training|sport|gym|arzt|termin|zahnarzt|messe|meeting|essen|anruf|treffen|frühstück|schwimmen|arbeiten|joggen|beten)\b/i.test(a.slice(i+m.length)))return false;
+ at=+h*60+Number(mi||0);
+ if(pm&&at<720)at+=720;
+ else if(!pm&&!am&&!/^0/.test(h)&&+h>0&&+h<12&&(!mi||um)&&!kind){choices=[at,at+720];if(+h<=6)at+=720}
+ });
+ s=s.replace(/§§(\d+)§§/g,(_,i)=>quoted[i]);
+ s=s.replace(/\b(\d+)\s*(min(?:uten)?|std|stunden?) lang\b/gi,'$1 $2');
+ const p=Schnell.parse(s,{...opt,jetztMin:undefined});
+ if(at!=null)p.start=at;if(dur)p.dur=dur;
+ if(day!==undefined&&p.day===undefined)p.day=day;
+ if(slot&&p.start==null)p.slot=slot;if(kind==='Bis'&&p.day===undefined)p.day=base;
+ if(p.start!=null&&pm&&p.start<720)p.start+=720;
+ if(p.start!=null&&p.fest)p.warn=p.warn.filter(w=>!w.includes('Uhrzeit'));
+ if(p.start!=null&&p.day===null){p.day=pool||base;pool=null}
+ p.pool=pool;p.kind=kind;p.choices=choices;
+ if(p.start!=null&&p.start<now&&(p.day||base)===(opt.real||base))p.warn.push('Uhrzeit vorbei');
+ p.text=p.text.replace(/^(?:bitte |ich muss |erinnere mich (?:daran )?)/i,'').replace(/^[, ]+|[, ]+$/g,'').trim();
+ return p
+}
+
+
+const levels=['Hardline','Mainline','Softline'],level=h=>h.level||'Mainline';
+const activeAll=()=>items.filter(x=>x.habit&&!x.weg&&!x.pause);
+function viewStrip(names,active,select){
+ const row=el('div','seg mode');
+ names.forEach((name,i)=>{const b=btn(name,()=>select(i),'segb');b.setAttribute('aria-pressed',String(i===active));row.append(b)});return row
+}
+function line(title,action){const h=el('div','vhead');h.append(el('h3','',title));if(action)h.append(action);return h}
+function goDate(d){state.quick=undefined;state.goal=null;overrides={};state.viewDate=d;state.ritual=null;state.ritualSchritt=0;state.cc=null;state.labelFilter=null;zeige('tag')}
+function heading(root,title,sub,move,reset){
+ const k=el('div','vhead main');const t=btn('',reset,'vt');t.append(el('small','',sub),el('h1','',title));k.append(t,btn('‹',()=>move(-1),'arrow'),btn('›',()=>move(1),'arrow'),settingsButton());root.append(k)
+}
+function manage(){
+ const f=el('div','manage');let ov;
+ const all=items.filter(h=>h.habit&&!h.weg);
+ for(const l of [...levels,'Pausiert']){
+  const hs=all.filter(h=>(habits().includes(h)?level(h):'Pausiert')===l);
+  if(!hs.length)continue;f.append(line(l));
+  for(const h of hs){
+   const b=el('div','vhead');b.append(btn(h.text,()=>{ov.schliessen();if(l==='Pausiert')editor(h);else habitMenu(h)},'left'),btn('Verlauf',()=>habitVerlauf(h),'chip'),btn(l==='Pausiert'?'Aktivieren':'Pause',()=>{
+    if(l==='Pausiert'&&habits().length>=6)return toast('6 von 6 aktiv');
+    if(l==='Pausiert'){if(h.pause&&h.pause<today)(h.breaks??=[]).push([h.pause,today]);delete h.pause}
+    else h.pause=today;
+    saveItems();ov.schliessen();renderAlles();manage()
+   },'chip'));f.append(b)
+  }
+ }
+ if(habits().length<6)f.append(btn('+ Gewohnheit',()=>{ov.schliessen();editor(null,{habit:true,day:today})},'btn primär'));
+ ov=blatt('Gewohnheiten · '+habits().length+'/6',f)
+}
+
+function navFour(k){
+ if(k==='tag')return goDate(today);
+ if(k==='woche'){
+  state.cc=null;
+  if(state.blick==='tag'){state.first=null;state.wocheOffset=Math.round((vonYmd(wochenStart(state.viewDate))-vonYmd(wochenStart(today)))/6048e5)}
+ }
+ zeige(k)
+}
+function commandCenter(W){
+ state.wocheOffset=Math.round((vonYmd(W)-vonYmd(wochenStart(today)))/6048e5);
+ state.cc={schritt:Math.min(5,Math.max(0,Number(ccRec(W)?.step)||0))};
+ zeige('woche')
+}
+function settingsButton(){
+ const b=btn('',()=>zeige('mehr'),'settingsButton');b.setAttribute('aria-label','Einstellungen');b.title='Einstellungen';
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>';return b
+}
+function picker(names,active,select,label){
+ const b=btn(names[active]+'  ▾',()=>{
+  const f=el('div','choose4'),ov=blatt(label,f);
+  names.forEach((v,i)=>f.append(btn(v+(i===active?'   ✓':''),()=>{ov.schliessen();select(i)},'pick4')))
+ },'chip chooseBtn');b.setAttribute('aria-label',label+' · '+names[active]);return b
+}
+function tools4(root,names,index,select,extra){
+ const bar=el('div','tool4');
+ bar.append(picker(names,index,select,'Ansicht'),picker(['Alle',...areas],areas.indexOf(state.area)+1,i=>{state.area=areas[i-1]||null;renderAlles()},'Bereich'));
+ if(extra)bar.append(extra);root.append(bar)
+}
+function shortcut4(e){
+ if(e.isComposing||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.target.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('.blatt-ov,.ang-overlay,.geb-overlay,#fokus.an'))return;
+ const k=e.key.toLowerCase(),work=state.blick==='tag'||state.blick==='woche';
+ if('1234'.includes(k)&&k.length===1){e.preventDefault();navFour(['tag','woche','horizont','gebet'][+k-1]);return}
+ if(k==='n'||k==='q'){e.preventDefault();if(!work||state.cc||['morgen','abend'].includes(state.ritual))goDate(today);$('#neu').focus();return}
+ if(k==='m')openNotizen();if(k==='i')openIdeen();
+ if(k==='c')commandCenter(state.blick==='woche'?wocheKey():ccPlanWoche());
+ if(k==='t')goDate(today);
+ if(!work||state.cc||['morgen','abend'].includes(state.ritual))return;
+ if(['arrowleft','arrowright'].includes(k)){
+ e.preventDefault();const step=k==='arrowleft'?-1:1;
+ if(state.blick==='tag')goDate(addDays(state.viewDate,step));else{state.first=0;state.wocheOffset+=step;state.quick=undefined;overrides={};renderAlles()}
+ }
+}
+function installFour(){
+ $('#deskCfg').addEventListener('click',()=>zeige('mehr'));
+ $('#deskCC').addEventListener('click',()=>commandCenter(state.blick==='woche'?wocheKey():ccPlanWoche()));
+ const vv=window.visualViewport;
+ function keyboard(){
+ const typing=document.activeElement===$('#neu');
+ const inset=vv&&typing&&vv.scale===1?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;
+ document.documentElement.style.setProperty('--kb',inset+'px');
+ }
+ if(vv){vv.addEventListener('resize',keyboard);vv.addEventListener('scroll',keyboard)}
+ $('#neu').addEventListener('focus',keyboard);$('#neu').addEventListener('blur',keyboard);
+ document.addEventListener('keydown',shortcut4)
+}
+function softPick(D){
+ const f=el('div','choiceSoft'),ov=blatt('Softline',f);
+ const defaults=[['Jemandem eine Nachricht schreiben',5],['Ein paar Zeilen lesen',5],['Einen Freund anrufen',15],['Etwas skizzieren',15],['Eine neue Strecke spazieren',30],['Ein Rezept ausprobieren',60]];
+ let limit=15,selection='';
+ function paint(){
+ const choices=cfg.softIdeas||defaults.map(r=>r[0]),picked=tagText(D,'bonus')||[];
+ const minutes=t=>cfg.softTimes?.[t]||defaults.find(([x])=>x===t)?.[1]||15;
+ const available=choices.filter(t=>minutes(t)<=limit&&!picked.includes(t));
+ if(!available.includes(selection))selection=available[0];
+ f.replaceChildren();f.append(viewStrip(['5 min','15 min','30 min','60 min'],[5,15,30,60].indexOf(limit),i=>{limit=[5,15,30,60][i];selection='';paint()}));
+ if(selection){
+ f.append(el('h2','softTitle',selection));const controls=el('div','akt');
+ controls.append(btn('✓ Gemacht',()=>{setTagText(D,'bonus',[...picked,selection]);ov.schliessen();toast('✓ Softline')},'btn primär'));
+ if(available.length>1)controls.append(btn('Andere Idee',()=>{selection=available[(available.indexOf(selection)+1)%available.length];paint()},'btn leise'));
+ f.append(controls)
+ }else f.append(el('p','leise','Keine weitere Idee für diese Zeit.'));
+ const details=el('details','fold4');details.append(el('summary','','Alle Ideen'));
+ choices.forEach(t=>details.append(btn((picked.includes(t)?'✓  ':'')+t+' · '+minutes(t)+' min',()=>{if(picked.includes(t))setTagText(D,'bonus',picked.filter(v=>v!==t));limit=minutes(t);selection=t;paint()},'pick4')));
+ f.append(details,btn('Ideen bearbeiten',async()=>{
+ const r=await askText({title:'Minuten und Idee',mehrzeilig:true,value:choices.map(t=>minutes(t)+' '+t).join('\n'),placeholder:'15 Papa anrufen',ok:'Speichern'});
+ if(!r)return;const map=new Map();
+ for(const row of r.text.split('\n')){const m=row.trim().match(/^(?:(5|15|30|60)\s+)?(.+)$/);if(m)map.set(m[2],Number(m[1]||15))}
+ cfg.softIdeas=[...map.keys()];cfg.softTimes=Object.fromEntries(map);saveCfg();paint()
+ },'btn leise'))
+ }
+ paint()
+}
+function intentions(){
+ const f=el('div','editor');const ov=blatt('Gebetsanliegen',f);
+ const t=el('textarea');t.rows=8;t.value=privat.anliegen||'';t.setAttribute('aria-label','Gebetsanliegen');f.append(t,btn('Speichern',()=>{privat.anliegen=t.value;savePrivat();ov.schliessen()},'btn primär'));t.focus()
+}
+function distribute(root,W,cc=false){
+ const rows=ohneTag().filter(x=>!x.done&&(!x.pool||x.pool===W)&&(cc||sichtbar(x)));
+ if(!rows.length)return;
+ const box=el('details','fold4');box.open=!!state.distribute;
+ box.addEventListener('toggle',()=>state.distribute=box.open);box.append(el('summary','','Noch zu verteilen · '+rows.length));
+ for(const x of rows){const row=el('div','assign4');row.append(btn(x.text,()=>editor(x),'left'));
+ const strip=el('div','assignDays');
+ for(let i=0;i<7;i++){const d=addDays(W,i),b=btn(WDN[i+1].slice(0,2),()=>{if(!place4(x,d))return;state.distribute=true;renderWoche()},d===today?'current':'');b.title=fmtKurz(d);strip.append(b)}
+ row.append(strip);box.append(row)}root.append(box)
+}
+function place4(x,d,start){
+ if(!x||x.rep||x.habit||x.kind==='goal')return false;
+ if(x.prio&&tagesListe(d).filter(t=>t!==x&&t.prio).length>=3){toast('Schon drei Prioritäten');return false}
+ x.day=d;delete x.pool;if(start!=null){x.start=start;delete x.slot}saveItems();return true
+}
+function byArea4(root,W){
+ const grid=el('div','areaBoard');root.append(grid);
+ for(const a of areas.filter(a=>!state.area||state.area===a)){
+ const col=el('section','areaCol');grid.append(col);
+ col.append(line(a,btn('+',()=>{state.quick=null;state.goal=null;overrides={area:a,pool:W};$('#neu').focus();eingabeLesen()},'chip')));
+ const entries=ohneTag().filter(x=>!x.done&&x.pool===W&&areaOf(x)===a).map(x=>[x,null]);
+ for(let i=0;i<7;i++){const d=addDays(W,i);dayTasks(d).filter(x=>areaOf(x)===a).forEach(x=>entries.push([x,d]))}
+ for(const [x,d] of entries){
+ const done=istErledigt(x,d),b=el('div','areaTask'+(done?' crossed':''));
+ b.append(btn(done?'✓':'○',()=>{setzeErledigt(x,d,!done);renderWoche()},'arrow'),btn(x.text,()=>editor(x),'left'),btn(d?fmtKurz(d):'Planen',()=>planen(x),'chip'));col.append(b)}
+ if(!entries.length)col.append(el('p','leise','Keine Aufgaben'))
+ }
+}
+function agenda4(root,W,first,count){
+ const grid=el('div','calendar4');grid.style.setProperty('--days',count);root.append(grid);
+ const days=Array.from({length:count},(_,i)=>addDays(W,i+first));
+ const lists=days.map(d=>[...dayTasks(d),...(calEvents[d]||[])].sort((a,b)=>(a.start??-1)-(b.start??-1)));
+ const times=lists.flat().filter(x=>x.start!=null&&!x.allDay).map(x=>Math.floor(x.start/60));
+ const from=Math.min(7,...times),to=Math.max(20,...times);
+ grid.append(el('div','calHead',''));
+ days.forEach(d=>grid.append(btn(fmtKurz(d),()=>goDate(d),'calHead'+(d===today?' current':''))));
+ function cell(d,rows,h){
+ const box=el('div','calSlot');grid.append(box);
+ for(const x of rows){
+ const task=items.includes(x),done=task?istErledigt(x,d):calIstDone(d,x);
+ const b=btn('',()=>task?editor(x):goDate(d),'calEvent a'+(task?areas.indexOf(areaOf(x)):3)+(done?' crossed':''));
+ b.append(el('small','',h===null?x.slot||'':(x.kind||'')+' '+uhr(x.start)+(x.dur?' · '+x.dur+'′':'')),el('span','',x.text||x.title));
+ if(task&&!x.rep){b.draggable=true;b.addEventListener('dragstart',e=>e.dataTransfer.setData('text/centrala',x.id))}
+ box.append(b)
+ }
+ const plus=btn(rows.length?'+':'',()=>{quick(d);if(h!==null){overrides.start=h*60;eingabeLesen()}},'calAdd');plus.setAttribute('aria-label',fmtKurz(d)+' · '+(h===null?'Aufgabe':uhr(60*h)));box.append(plus);
+ box.addEventListener('dragover',e=>e.preventDefault());box.addEventListener('drop',e=>{e.preventDefault();const x=byId(e.dataTransfer.getData('text/centrala'));if(!x)return;if(place4(x,d,h===null?null:h*60+(x.start||0)%60)){if(h===null){delete x.start;delete x.fest;saveItems()}renderWoche()}})
+ }
+ grid.append(el('small','calTime','Tag'));days.forEach((d,i)=>cell(d,lists[i].filter(x=>x.allDay||x.start==null),null));
+ for(let h=from;h<=to;h++){grid.append(el('small','calTime',uhr(h*60)));days.forEach((d,i)=>cell(d,lists[i].filter(x=>!x.allDay&&x.start!=null&&Math.floor(x.start/60)===h),h))}
+}
+
+
+function goalList(){return [...vision.jahr,...vision.quartal,...items.filter(g=>g.kind==='goal'&&!g.weg)]}
+const areas=['Haus + Familie','cpmap','Allgemein'];
+function areaOf(x){return areas.includes(x.area)?x.area:'Allgemein'}
+function areaInput(text){
+ const m=text.trim().match(/^(cpmap|haus\s*\+\s*familie)(?=\s+[^:])|(?:^|\s)[@#](haus(?:\s*\+\s*familie)?|familie|cpmap|allgemein)(?=\s|$|[,!])|^(haus\s*\+\s*familie|cpmap|allgemein|familie|haus)\s*:/i)
+ if(!m)return {text};
+ const k=(m[1]||m[2]||m[3]).toLowerCase();
+ return {text:text.trim().replace(m[0],' ').trim(),area:areas[k==='cpmap'?1:k==='allgemein'?2:0]}
+}
+function areaRow(value,choose,filter=false){
+ const row=el('div','areas'+(filter?'':' pick'));row.setAttribute('role','group');row.setAttribute('aria-label',filter?'Aufgaben filtern':'Bereich');
+ for(const a of filter?['Alle',...areas]:areas){
+  const b=btn(a,()=>{for(const t of row.children)t.setAttribute('aria-pressed',String(t===b));choose(a)});
+  b.setAttribute('aria-pressed',String(a===value));row.append(b)
+ }
+ return row
+}
+
+function dayTasks(D){return tagesListe(D).filter(sichtbar)}
+function dayRows(root,D,rows){
+ const l=el('div','liste flat');rows.forEach(x=>l.append(zeile(x,D)));root.append(l)
+}
 function renderTag(){
-  const D=state.viewDate, root=$('#blick-tag'); root.replaceChildren();
-  // Kopf mit Datum; Pfeile führen durch die Tage, Antippen zurück zu heute
-  const kopf=el('div','kopf'); const h1=el('h1','',istHeute()?'Heute':D===addDays(today,1)?'Morgen':D===addDays(today,-1)?'Gestern':WDN[isoWd(D)]);
-  const dat=btn(fmtLang(D).replace(/^[^,]+, /,''),()=>{ state.viewDate=today; renderTag(); },'datum'); dat.title='Zurück zu heute';
-  const nav=el('div','tagnav'); nav.append(btn('‹',()=>{ state.viewDate=addDays(D,-1); renderTag(); },'pfeil'),dat,btn('›',()=>{ state.viewDate=addDays(D,1); renderTag(); },'pfeil'));
-  kopf.append(h1,nav); root.append(kopf);
-  // Schalter: Morgen · Tag · Abend — die App schlägt vor, du entscheidest
-  const ph=phase(); const seg=el('div','seg'); seg.setAttribute('role','group'); seg.setAttribute('aria-label','Tageszeit');
-  [['morgen','Morgen'],['tag','Tag'],['abend','Abend']].forEach(([k,l])=>{ const b=btn(l,()=>{ state.ritual=k; state.ritualSchritt=0; state.examenBegonnen=false; renderTag(); },'segb'); b.setAttribute('aria-pressed',String(ph===k)); seg.append(b); });
-  root.append(seg);
-  // Die Karte
-  const karte=el('div','jetzt'); karte.id='jetzt'; root.append(karte); renderJetzt(karte);
-  // Gewohnheiten
-  const hs=habits().filter(h=>faelltAuf(h,D));
-  if(hs.length||istHeute()){ const ab=el('div','abschn'); ab.append(el('h3','','Gewohnheiten'),el('small','',hs.length?hs.filter(h=>istErledigt(h,D)).length+' / '+hs.length:'')); root.append(ab); root.append(renderHabits(D,hs)); }
-  // Der Tag
-  const liste=tagesListe(D);
-  const ab2=el('div','abschn'); const n=liste.length, dn=liste.filter(x=>istErledigt(x,D)).length; ab2.append(el('h3','','Der Tag'),el('small','',n?dn+' / '+n+' erledigt':'')); root.append(ab2);
-  renderFilter(root);
-  if(istHeute()){ const ue=ueberfaellig(); if(ue.length) root.append(renderUeberfaellig(ue)); }
-  root.append(renderListe(D,liste));
-  // Satz des Tages
-  const s=satzDesTages(); if(s){ const p=el('p','satz'); p.append(document.createTextNode('„'+s.text+'“')); const q=el('span','',s.author||''); p.append(q); p.addEventListener('click',()=>openSchau()); root.append(p); }
+ if(state.blick==='tag')$('.unten').classList.toggle('ohne-eingabe',['morgen','abend'].includes(state.ritual));
+ const D=state.viewDate,root=$('#blick-tag'),W=wochenStart(D),mode=cfg.dayMode||0;
+ root.replaceChildren();
+ heading(root,D===today?'Heute':D===addDays(today,1)?'Morgen':WDN[isoWd(D)],fmtLang(D),i=>goDate(addDays(D,i)),()=>goDate(today));
+ const rail=el('div','rail');
+ for(let i=0;i<7;i++){const d=addDays(W,i),b=btn('',()=>goDate(d),d===D?'sel':'');b.append(el('small','',WDN[i+1].slice(0,2)),el('span','',String(vonYmd(d).getDate())));if(dayTasks(d).length||calEvents[d]?.length)b.classList.add('dot');rail.append(b)}
+ root.append(rail);let touch;
+ rail.addEventListener('touchstart',e=>{touch=e.touches[0].clientX},{passive:true});
+ rail.addEventListener('touchend',e=>{const delta=e.changedTouches[0].clientX-touch;if(Math.abs(delta)>50)goDate(addDays(D,delta<0?1:-1))},{passive:true});
+ if(['morgen','abend'].includes(state.ritual)){
+  root.append(btn('‹ Tagesplan',()=>goDate(D),'chip'));const k=el('div','jetzt');k.id='jetzt';root.append(k);renderJetzt(k);return
+ }
+ tools4(root,['Übersicht','Zeitplan','Liste'],mode,i=>{cfg.dayMode=i;saveCfg();renderTag()},btn('Eingang'+(ohneTag().some(x=>!x.done&&sichtbar(x))?' · '+ohneTag().filter(x=>!x.done&&sichtbar(x)).length:''),inbox,'chip'));
+ if(mode===0){
+ const prayer=btn('',()=>lesungOeffnen(D),'readbar');prayer.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>';prayer.append(el('span','',tagText(D,'readDone')?'Tageslesungen ✓':'Tageslesungen'),el('small','',(cfg.readLang||'de').toUpperCase()+'   ›'));root.append(prayer);
+ const abs=tagText(D,'absicht');if(abs)root.append(el('p','hinweis',abs))
+ }
+ if(state.labelFilter||mode===2)renderFilter(root);
+ const list=dayTasks(D),open=list.filter(x=>!istErledigt(x,D)),top=open.filter(x=>x.prio),flex=open.filter(x=>x.start==null&&!x.prio);
+ const body4=el('div',mode?'':'dayGrid'),main4=el('section','dayMain'),side4=el('section','daySide');
+ body4.append(main4);if(!mode)body4.append(side4);root.append(body4);
+ if(mode===0&&top.length){main4.append(line(D===today?'Heute wichtig':'Wichtig'));dayRows(main4,D,top)}
+ if(mode===2){
+ main4.append(line('Aufgaben'));dayRows(main4,D,[...list].sort((a,b)=>istErledigt(a,D)-istErledigt(b,D)||Number(!!b.prio)-Number(!!a.prio)||(a.start??1500)-(b.start??1500)));
+ (calEvents[D]||[]).forEach(e=>main4.append(kalZeile(D,e)))
+ }else{
+ const timed=list.filter(x=>x.start!=null||istErledigt(x,D));
+ if(mode===1||timed.length||calEvents[D]?.length){main4.append(line('Zeitplan',btn('+',()=>quick(D),'chip')));main4.append(renderListe(D,mode===1?list:timed))}
+ if(!mode){
+ if(flex.length){main4.append(line('Aufgaben'));dayRows(main4,D,flex)}
+ if(!list.length&&!calEvents[D]?.length)main4.append(line('Tagesplan'),btn('+ Aufgabe hinzufügen',()=>quick(D),'readbar'));
+ const low=!!tagText(D,'low'),hs=habits().filter(h=>faelltAuf(h,D)&&(!low||level(h)==='Hardline')).sort((a,b)=>levels.indexOf(level(a))-levels.indexOf(level(b)));
+ const h=line('Gewohnheiten',btn(habits().length?'Bearbeiten':'+ Neu',()=>habits().length?manage():editor(null,{habit:true}),'chip'));side4.append(h);
+ const g=el('div','six');hs.forEach(h=>{
+ const ok=istErledigt(h,D),b=btn('',()=>{if(!ok&&h.link==='reading')return lesungOeffnen(D);
+ if(!ok&&h.link&&D===today){loadAng();const act={kru:()=>openKrunica(null),log:()=>openAngelus(nextAngelus()?.time||'12:00'),lit:openLitanei,gross:openGross,michael:openMichael,weihe:openWeihe,psalm:openPsalm}[h.link];if(act)return act()}
+ if(h.link==='reading')setTagText(D,'readDone',0);setzeErledigt(h,D,!ok);renderTag()},'tile '+level(h)+(ok?' checked':''));
+ b.setAttribute('aria-pressed',String(ok));b.append(el('span','',ok?'✓':istAusgelassen(h,D)?'–':'○'),el('div','',h.text));b.lastChild.append(el('small','',level(h)));g.append(b)});
+ if(!hs.length&&low&&habits().length)g.append(btn('Hardline wählen',manage,'chip'));
+ side4.append(g);
+ const actions=el('div','akt');if(habits().some(h=>level(h)==='Hardline')||low)actions.append(btn(low?'✓ Nur Hardline':'Nur Hardline',()=>{setTagText(D,'low',low?0:1);renderTag()},'chip'+(low?' ok':'')));if(!low)actions.append(btn('✧ Softline',()=>softPick(D),'chip'));side4.append(actions)
+ }}
+ const overdue=ueberfaellig().filter(sichtbar);if(istHeute()&&overdue.length){const d=el('details','fertig');d.append(el('summary','',overdue.length+' offen von früher'),renderUeberfaellig(overdue));main4.append(d)}
+ const a=el('div','akt rituals');for(const [t,k] of [['Mein Morgen','morgen'],['Abschluss','abend']])a.append(btn(t,()=>{state.ritual=k;state.ritualSchritt=0;state.examenBegonnen=false;renderTag();window.scrollTo(0,0)},'btn leise'));(mode?main4:side4).append(a)
 }
-
-/* ---------- Die Karte oben: Morgen · Jetzt · Abend ---------- */
+function quick(d,goal){overrides={};state.quick=d;state.goal=goal;$('#neu').focus();eingabeLesen()}
+function inbox(){
+ const f=el('div','liste');let ov;
+ ohneTag().filter(x=>!x.done&&sichtbar(x)).forEach(x=>{const b=el('div','vhead');b.append(btn(x.text,()=>{ov.schliessen();editor(x)},'left'),btn(x.pool?'KW '+isoWoche(x.pool)+' · Planen':'Planen',()=>{ov.schliessen();planen(x)},'chip'));f.append(b)});
+ f.append(btn('+ Aufgabe',()=>{ov.schliessen();quick(null)},'btn primär'));ov=blatt(state.area?'Eingang · '+state.area:'Eingang',f)
+}
+function renderWoche(){
+ $('.unten').classList.toggle('ohne-eingabe',!!state.cc);
+ const root=$('#blick-woche'),W=wocheKey(),m=cfg.weekMode||0;root.replaceChildren();
+ const move=i=>{overrides={};state.goal=null;state.wocheOffset+=i;state.first=0;state.cc=null;state.quick=undefined;renderAlles()};
+ heading(root,fmtKurz(W).slice(3)+' – '+fmtKurz(addDays(W,6)).slice(3),'KW '+isoWoche(W)+' · '+W.slice(0,4),move,()=>move(-state.wocheOffset));
+ if(state.cc){renderCC(root);return}
+ tools4(root,['Liste','3 Tage','7 Tage','Bereiche'],m,i=>{cfg.weekMode=i;saveCfg();renderWoche()},btn('Command Center',()=>commandCenter(W),'chip'));
+ const goals=wochenZiele(W),panel=el('div','goalPanel');panel.append(line('Wochenziele',btn('+',()=>zielEdit(null,W),'chip')));
+ goals.forEach(g=>{const l=el('div','vhead');l.append(btn(g.done?'✓':'○',()=>{g.done=!g.done;saveItems();renderWoche()},'arrow'),btn(g.text,()=>zielEdit(g),'left'),btn('+ Aufgabe',()=>quick(W,g.id),'chip'));panel.append(l)});root.append(panel);
+ const first=m===1?state.first??(W===wochenStart(today)?Math.min(4,isoWd(today)-1):0):0;
+ if(m===1){const bar=el('div','vhead');bar.append(btn('‹',()=>{state.first=Math.max(0,first-1);renderWoche()},'arrow'),el('b','',fmtKurz(addDays(W,first))+' – '+fmtKurz(addDays(W,first+2))),btn('›',()=>{state.first=Math.min(4,first+1);renderWoche()},'arrow'));root.append(bar)}
+ if(m===3){byArea4(root,W);root.append(btn('Eingang  ›',inbox,'readbar'));return}
+ distribute(root,W);
+ if(m){agenda4(root,W,first,m===1?3:7);root.append(btn('Eingang  ›',inbox,'readbar'));return}
+ const grid=el('div','weeklist');grid.style.setProperty('--cols',m===1?3:7);root.append(grid);
+ for(let i=first;i<first+(m===1?3:7);i++){
+ const d=addDays(W,i),li=dayTasks(d),events=calEvents[d]||[],all=[...li,...events].sort((a,b)=>(a.start??1600)-(b.start??1600)),minutes=all.reduce((a,x)=>a+(x.allDay||x.kind==='Bis'?0:x.dur||(x.start!=null?30:0)),0);
+ const box=el('section','wtag weekcell'+(d===today?' current':''));box.dataset.day=d;grid.append(box);
+ box.addEventListener('dragover',e=>e.preventDefault());box.addEventListener('drop',e=>{e.preventDefault();const x=byId(e.dataTransfer.getData('text/centrala'));if(place4(x,d))renderWoche()});
+ const head=btn('',()=>goDate(d),'weekbutton');head.append(el('b','',WDN[i+1].slice(0,2)+' '+vonYmd(d).getDate()));box.append(head);
+ if(!m){
+ const t=el('div','left'),main=li.find(x=>x.prio&&!istErledigt(x,d))||all.find(x=>!istErledigt(x,d))||all[0];t.append(el('b','',main?.text||main?.title||'–'),el('small','',(minutes?Math.round(minutes/6)/10+' h · ':'')+li.filter(x=>!istErledigt(x,d)).length+' offen'));const meter=el('i','meter');meter.style.setProperty('--load',Math.min(100,minutes/4.8)+'%');head.append(t,meter)
+ }
+ box.append(btn('+',()=>quick(d),'arrow'))
+ }
+ const pending=ohneTag().filter(x=>!x.done&&sichtbar(x));root.append(btn('Eingang  ·  '+pending.length+'   ›',inbox,'readbar'))
+}
 function renderJetzt(k){
   k.replaceChildren(); const D=state.viewDate, ph=phase();
   if(ph==='morgen'){ renderMorgen(k,D); return; }
@@ -1361,20 +1806,10 @@ function renderJetzt(k){
 }
 
 /* ---------- Gewohnheiten als Reihe ---------- */
-function renderHabits(D,hs){
-  const g=el('div','gew');
-  hs.forEach(h=>{ const ok=istErledigt(h,D), miss=istAusgelassen(h,D); const b=btn('',null,'gewb'+(miss?' miss':'')); b.setAttribute('aria-pressed',String(ok)); b.setAttribute('aria-label',h.text);
-    const kreis=el('span','kreis','✓'); if(h.farbe) kreis.style.setProperty('--hc',h.farbe); const nm=el('span','n',h.text); const k=kette(h); const kt=el('span','k',k?k+(k===1?' Tag':' Tage'):(miss?'ausgelassen':''));
-    b.append(kreis,nm,kt);
-    b.addEventListener('click',()=>{ setzeErledigt(h,D,!ok); if(!ok&&miss) setzeAusgelassen(h,D); renderTag(); });
-    let halt=null; b.addEventListener('pointerdown',()=>{ halt=setTimeout(()=>{ halt=null; habitMenu(h); },500); }); ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{ if(halt){ clearTimeout(halt); halt=null; } })); b.addEventListener('contextmenu',e=>{ e.preventDefault(); habitMenu(h); });
-    g.append(b); });
-  if(istHeute()||!hs.length){ const plus=btn('+',()=>editor(null,{habit:true}),'gewb plus'); plus.setAttribute('aria-label','Gewohnheit hinzufügen'); plus.append(el('span','n','neu')); g.append(plus); }
-  return g;
-}
+
 function habitMenu(h){
-  const D=state.viewDate; const f=el('div','menue');
-  const q=habitQuote(h,30); f.append(el('p','notiz',(h.cat?h.cat+' · ':'')+'Kette '+kette(h)+' · letzte 30 Tage '+q.ok+' von '+q.soll));
+  const D=state.blick==='tag'?state.viewDate:today; const f=el('div','menue');
+  const q=habitQuote(h,30); if(level(h)!=='Softline')f.append(el('p','notiz',(h.cat?h.cat+' · ':'')+'Kette '+kette(h)+' · letzte 30 Tage '+q.ok+' von '+q.soll));
   f.append(btn(istAusgelassen(h,D)?'„ausgelassen“ zurücknehmen':'Heute bewusst ausgelassen',()=>{ ov.schliessen(); setzeAusgelassen(h,D); renderTag(); },'btn leise'));
   f.append(btn('Bearbeiten',()=>{ ov.schliessen(); editor(h); },'btn leise'));
   f.append(btn('Verlauf anzeigen',()=>{ ov.schliessen(); habitVerlauf(h); },'btn leise'));
@@ -1394,7 +1829,7 @@ function renderFilter(root){
   [...labels].sort((a,b)=>a.localeCompare(b,'de')).forEach(l=>{ const b=btn('@'+l,()=>{ state.labelFilter=state.labelFilter===l?null:l; renderAlles(); },'chip'); b.setAttribute('aria-pressed',String(state.labelFilter===l)); row.append(b); });
   root.append(row);
 }
-const sichtbar=x=>!state.labelFilter||(x.labels||[]).includes(state.labelFilter);
+const sichtbar=x=>(!state.area||areaOf(x)===state.area)&&(!state.labelFilter||(x.labels||[]).includes(state.labelFilter));
 function renderUeberfaellig(ue){
   const box=el('div','liste ueberf'); const h=el('div','listkopf'); h.append(el('span','',`Überfällig · ${ue.length}`),btn('alle auf heute',()=>{ ue.forEach(x=>{ x.day=today; }); saveItems(); renderTag(); toast('Alles auf heute gelegt.'); },'chip klein')); box.append(h);
   ue.filter(sichtbar).sort((a,b)=>a.day.localeCompare(b.day)).forEach(x=>box.append(zeile(x,x.day,{ueberf:true})));
@@ -1410,7 +1845,7 @@ function renderListe(D,liste){
   (calEvents[D]||[]).forEach(ev=>{ if(!calIstDone(D,ev)) mit.push({kal:ev,start:ev.start,dur:ev.dur}); });
   mit.sort((a,b)=>a.start-b.start);
   const fertig=sicht.filter(x=>istErledigt(x,D)); const kalFertig=(calEvents[D]||[]).filter(ev=>calIstDone(D,ev));
-  const ohneBox=el('div','ohnezeit'); ohneBox.dataset.drop='ohne'; ohne.forEach(x=>ohneBox.append(zeile(x,D))); if(!ohne.length&&!mit.length){ ohneBox.append(el('p','leer',istHeute()?'Nichts geplant. Unten eintippen oder eine Zeile hierher ziehen.':'Nichts geplant.')); } L.append(ohneBox);
+  const ohneBox=el('div','ohnezeit'); ohneBox.dataset.drop='ohne'; ohne.forEach(x=>ohneBox.append(zeile(x,D))); if(!ohne.length&&!mit.length){ ohneBox.append(el('p','leer',istHeute()?'Nichts geplant.':'Nichts geplant.')); } L.append(ohneBox);
   // Freie Spannen: innen immer sichtbar, Rand-Spannen (vor dem ersten, nach dem letzten, leerer Tag) nur beim Ziehen.
   // Beim Ziehen wird die Zeit innerhalb der Spanne fein aus der Fingerposition gelesen (siehe zielAn).
   const luecke=(von,bis,still)=>{ const lk=el('div','luecke'+(still?' still':'')); lk.dataset.drop='zeit'; lk.dataset.min=String(von); lk.dataset.bis=String(bis); lk.style.setProperty('--std',String(Math.min(8,(bis-von)/60))); lk.append(el('span','zeit',''),el('span','frei',String(Math.round((bis-von)/6)/10).replace('.',',')+' h frei')); return lk; };
@@ -1430,16 +1865,17 @@ function renderListe(D,liste){
 }
 function zeile(x,D,ctx){
   ctx=ctx||{}; const done=istErledigt(x,D);
-  const z=el('div','zeile'+(done?' done':'')+(x.prio?' prio':'')+(x.fest?' termin':'')); z.dataset.id=x.id; z.dataset.day=D;
+  const z=el('div','zeile'+(areaOf(x)===areas[0]?' home4':areaOf(x)===areas[1]?' work4':'')+(done?' done':'')+(x.prio?' prio':'')+(x.fest?' termin':'')); z.dataset.id=x.id; z.dataset.day=D;
   const inhalt=el('div','inhalt');
   const zeit=el('div','zeit'+(typeof x.start==='number'?'':' leer'));
-  if(typeof x.start==='number'){ zeit.append(el('b','',uhr(x.start)),el('span','',uhr(Math.min(1439,x.start+(x.dur||30))))); } else zeit.textContent='·';
+  if(x.kind==='Bis'&&typeof x.start==='number'){zeit.append(el('b','',uhr(x.start)))}else if(typeof x.start==='number'){ zeit.append(el('b','',uhr(x.start)),el('span','',uhr(Math.min(1439,x.start+(x.dur||30))))); } else zeit.textContent='·';
   const ck=btn('✓',e=>{ e.stopPropagation(); setzeErledigt(x,D,!done); renderAlles(); },'ck'); ck.setAttribute('aria-label',(done?'Zurücknehmen: ':'Erledigt: ')+x.text); ck.setAttribute('aria-pressed',String(done));
   const tx=btn('',()=>editor(x),'tx'); const b=el('b','',x.text); tx.append(b);
-  const meta=[]; if(ctx.ueberf) meta.push(['faellig',fmtKurz(x.day)]); if(x.fest) meta.push(['d','fester Termin']); if(x.rep) meta.push(['r','↻ '+Schnell.repText(x.rep)]); (x.labels||[]).forEach(l=>meta.push(['l','@'+l])); if(x.note) meta.push(['d',x.note.split('\n')[0]]);
+  const meta=[]; if(!state.area&&areaOf(x)!=='Allgemein')meta.push(['areaName',areaOf(x)]);for(const str of [x.kind,x.slot,x.goal&&goalList().find(g=>g.id===x.goal)?.text,x.start==null&&x.dur?x.dur+' min':''])if(str)meta.push(['d',str]); if(ctx.ueberf) meta.push(['faellig',fmtKurz(x.day)]); if(x.fest) meta.push(['d','fester Termin']); if(x.rep) meta.push(['r','↻ '+Schnell.repText(x.rep)]); (x.labels||[]).forEach(l=>meta.push(['l','@'+l])); if(x.note) meta.push(['d',x.note.split('\n')[0]]);
   if(meta.length){ const s=el('small'); meta.forEach(([c,t])=>s.append(el('span',c,t))); tx.append(s); }
   inhalt.append(zeit,ck,tx);
   if(!done&&istHeute()&&state.blick==='tag'){ const p=btn('',e=>{ e.stopPropagation(); fokusStart(x.text,x.id); },'play'); p.setAttribute('aria-label','Fokus starten'); p.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l12 8-12 8z"/></svg>'; inhalt.append(p); }
+  if(!done&&D){const star=btn(x.prio?'★':'☆',()=>{if(!x.prio&&tagesListe(D).filter(q=>q.prio).length>=3)return toast('Schon drei Prioritäten');x.prio=!x.prio;saveItems();renderAlles()},'star');star.setAttribute('aria-label','Priorität');inhalt.append(star)}
   z.append(inhalt); gesten(z,x,D); return z;
 }
 function kalZeile(D,ev){
@@ -1478,7 +1914,7 @@ function gesten(z,x,D){
 }
 function ablegen(x,D,t){
   const snap=m=>Math.max(0,Math.min(1439,Math.round(m/15)*15));
-  if(t.art==='ohne'){ delete x.start; x.day=D; }
+  if(x.rep){toast('Serie im Editor ändern');return}if(t.art==='ohne'){ delete x.start; x.day=D; }
   else if(t.art==='luecke'){ x.start=snap(t.min); x.day=D; }
   else if(t.art==='zeile'&&t.it){ const o=t.it; x.day=t.day; if(typeof o.start==='number'){ x.start=t.oben?snap(o.start-(x.dur||30)):snap(o.start+(o.dur||30)); } else delete x.start; }
   else if(t.art==='tag'){ x.day=t.day; }
@@ -1487,19 +1923,23 @@ function ablegen(x,D,t){
 }
 
 /* ---------- Blätter: neu planen, bearbeiten ---------- */
-function planen(x){
-  const w=el('div','chips'); const W=wochenStart(today);
+function planen(x){if(x.rep){editor(x);return}
+  const w=el('div','chips'); const W=state.blick==='woche'?wocheKey():wochenStart(today);
   const opt=[['Heute',today],['Morgen',addDays(today,1)]]; for(let i=2;i<7;i++){ const d=addDays(today,i); opt.push([WDN[isoWd(d)].slice(0,2)+' '+vonYmd(d).getDate()+'.',d]); } opt.push(['Nächste Woche',addDays(W,7)],['Ohne Tag',null]);
-  let ov; opt.forEach(([l,d])=>{ const b=btn(l,()=>{ ov.schliessen(); x.day=d; if(!d) delete x.start; saveItems(); renderAlles(); toast(d?'→ '+(d===today?'Heute':fmtKurz(d)):'→ ohne Tag'); },'chip'); if(x.day===d) b.setAttribute('aria-pressed','true'); w.append(b); });
+  if(state.blick==='woche'){opt.splice(0,opt.length-1,...Array.from({length:7},(_,i)=>[fmtKurz(addDays(W,i)),addDays(W,i)]))}let ov; opt.forEach(([l,d])=>{ const b=btn(l,()=>{ ov.schliessen(); x.day=d; if(!d){delete x.start;delete x.pool;} saveItems(); renderAlles(); toast(d?'→ '+(d===today?'Heute':fmtKurz(d)):'→ ohne Tag'); },'chip'); if(x.day===d) b.setAttribute('aria-pressed','true'); w.append(b); });
   const dl=el('label','datum-l','Datum '); const di=el('input'); di.type='date'; di.value=x.day||''; di.addEventListener('change',()=>{ if(di.value){ ov.schliessen(); x.day=di.value; saveItems(); renderAlles(); toast('→ '+fmtKurz(di.value)); } }); dl.append(di); w.append(dl);
   ov=blatt(x.text,w);
 }
 function editor(x,preset){
+ if(!x&&preset?.habit&&habits().length>=6){manage();return}
   const neu=!x; const d=x||Object.assign({text:'',day:state.viewDate},preset||{});
   const f=el('div','editor');
   const feld=(l,e)=>{ const lab=el('label','',l); lab.append(e); f.append(lab); return e; };
   const t=feld(d.habit?'Gewohnheit':'Text',el('input')); t.type='text'; t.value=d.text||''; t.maxLength=300;
   let fest=!!d.fest, habit=!!d.habit;
+  let taskArea=x?areaOf(x):state.area||'Allgemein';
+  const areaPicker=()=>areaRow(taskArea,a=>taskArea=a);
+  if(!habit)f.append(areaPicker());
   if(!habit){
     const art=el('div','chips'); const a1=btn('Aufgabe',()=>{fest=false;malen();},'chip'), a2=btn('fester Termin',()=>{fest=true; if(!von.value) von.value='09:00'; if(!du.value) du.value='60'; malen();},'chip'); const malen=()=>{ a1.setAttribute('aria-pressed',String(!fest)); a2.setAttribute('aria-pressed',String(fest)); }; art.append(a1,a2); f.append(art); malen();
   }
@@ -1512,12 +1952,41 @@ function editor(x,preset){
     lab=feld('Labels',el('input')); lab.type='text'; lab.placeholder='@büro @privat'; lab.value=(d.labels||[]).map(l=>'@'+l).join(' '); lab.autocomplete='off';
     no=feld('Notiz',el('textarea')); no.rows=2; no.value=d.note||''; }
   else { cat=feld('Bereich',el('input')); cat.type='text'; cat.placeholder='z. B. Körper, Geist'; cat.value=d.cat||''; }
-  const fehler=el('p','fehler'); f.append(fehler);
+  const tier=el('select'),link=el('select'),kind=el('select');
+ if(habit){
+ levels.forEach(l=>tier.append(new Option(l,l)));tier.value=level(d);feld('Stufe',tier);
+ for(const [k,v] of Object.entries({'':'–',reading:'Tageslesungen',log:'Angelus',kru:'Rosenkranz',lit:'Litanei der Demut',gross:'Litanei der Großherzigkeit',psalm:'Psalm 23',michael:'Erzengel Michael',weihe:'Weihe'}))link.append(new Option(v,k));
+ link.value=d.link||'';feld('Gebet',link)
+ }else{
+ for(const k of ['','Bis','Ab','Ca.'])kind.append(new Option(k||'Start',k));kind.value=d.kind||'';feld('Zeitangabe',kind);
+ link.append(new Option('–',''));goalList().forEach(g=>link.append(new Option(g.text,g.id)));link.value=d.goal||'';feld('Ziel',link)
+ }
+ const other=el('details','fold4');other.append(el('summary','','Weitere Optionen'));
+ if(habit){other.append(dat.parentNode,z2,cat.parentNode);other.open=!!d.cat||d.start!=null}
+ else{other.append(rep.parentNode,kind.parentNode,link.parentNode,lab.parentNode,no.parentNode);other.open=!!(d.rep||d.kind||d.goal||d.note||d.labels?.length)}
+ f.append(other);
+ let newSlot=d.slot,newPool=d.pool;
+ if(!habit){
+ const suggestion=el('div','chips');f.querySelector('.areas').after(suggestion);
+ t.addEventListener('input',()=>{
+ suggestion.replaceChildren();const parsed=areaInput(t.value);const r=smart(parsed.text,{heute:today});if(!r.text||r.text===t.value.trim())return;
+ const label=[parsed.area,r.text,r.day?fmtKurz(r.day):r.day===null?'Eingang':'',r.start!=null?uhr(r.start):r.slot,r.dur?r.dur+' min':'',r.rep?Schnell.repText(r.rep):''].filter(Boolean).join(' · ');
+ suggestion.append(btn('↳ '+label,()=>{if(parsed.area){taskArea=parsed.area;f.querySelector('.areas').replaceWith(areaPicker())}t.value=r.text;if(r.day!==undefined)dat.value=r.day||'';if(r.start!=null)von.value=uhr(r.start);
+ if(r.dur){if(![...du.options].some(o=>+o.value===r.dur))du.append(new Option(r.dur+' min',String(r.dur)));du.value=String(r.dur)}
+ if(r.rep||r.kind||r.labels.length)other.open=true;if(r.rep)rep.value=Schnell.repText(r.rep);if(r.prio)prioIn.checked=true;if(r.labels.length)lab.value=r.labels.map(l=>'@'+l).join(' ');
+ if(r.kind)kind.value=r.kind;if(r.slot){newSlot=r.slot;von.value=''}if(r.pool)newPool=r.pool;
+ if(r.fest)f.querySelector('.chips + .chips button:last-child')?.click();suggestion.replaceChildren()},'chip chosen'))
+ })
+ }
+ const fehler=el('p','fehler'); f.append(fehler);
   const akt=el('div','akt'); const ok=btn(neu?'Anlegen':'Speichern',()=>{
     const text=t.value.trim(); if(!text){ fehler.textContent='Bitte einen Text eingeben.'; t.focus(); return; }
-    let rr=null; if(rep.value.trim()){ const p=Schnell.parse(rep.value.trim(),{heute:today}); if(!p.rep){ fehler.textContent='Wiederholung nicht verstanden – z. B. „jeden Montag“, „täglich“, „alle 2 Wochen“.'; rep.focus(); return; } rr=p.rep; }
+    let rr=null; if(rep.value.trim()){ const p=Schnell.parse(rep.value.trim(),{heute:today}); if(!p.rep){other.open=true; fehler.textContent='Wiederholung nicht verstanden – z. B. „jeden Montag“, „täglich“, „alle 2 Wochen“.'; rep.focus(); return; } rr=p.rep; }
     if(habit&&!rr) rr={f:'d',n:1};
-    const o=x||neuesItem({}); o.text=text; o.habit=habit||undefined; if(!habit) delete o.habit;
+    if(habit&&!x&&habits().length>=6)return toast('6 von 6 aktiv');
+    if(!habit&&prioIn.checked&&dat.value&&tagesListe(dat.value).filter(z=>z!==x&&z.prio).length>=3)return toast('Schon drei Prioritäten');
+    const o=x||neuesItem({});
+    if(habit){o.level=tier.value;o.link=link.value}else{o.area=taskArea;o.goal=link.value;o.kind=kind.value;o.slot=newSlot;o.pool=newPool;if(von.value)delete o.slot;if(dat.value)delete o.pool} o.text=text; o.habit=habit||undefined; if(!habit) delete o.habit;
     o.day=dat.value||null; if(rr&&!o.day) o.day=Schnell.naechstes(rr,today,true); o.rep=rr||undefined; if(!rr) delete o.rep;
     if(von.value&&o.day){ const [h,m]=von.value.split(':').map(Number); o.start=h*60+m; } else delete o.start;
     if(du.value) o.dur=Number(du.value); else delete o.dur;
@@ -1534,30 +2003,66 @@ function editor(x,preset){
 
 /* ---------- Schnelleingabe ---------- */
 let ignoriere=new Set();
-function eingabeLesen(){
-  const inp=$('#neu'); if(!inp) return null; const raw=inp.value; const basis=state.blick==='tag'?state.viewDate:today;
-  const p=Schnell.parse(raw,{heute:basis,projekte:[],jetztMin:istHeute()?nowMin():undefined,ignoriere});
-  const E=$('#erkannt'); E.replaceChildren(); if(!raw.trim()){ ignoriere=new Set(); return p; }
-  if(istIdee(raw)&&!ignoriere.has('idee')){ const q=ideeLesen(raw); p.idee=q; E.append(btn('💡 Ideenbox'+(q.art?' · '+ideeArtName(q.art):''),()=>{ ignoriere.add('idee'); eingabeLesen(); },'chip idee')); E.append(el('span','rest',q.text?'→ „'+q.text+'“':'→ (noch kein Text)')); return p; }
-  p.tokens.forEach(tk=>{ const b=btn(tk.label,()=>{ ignoriere.add(tk.key); eingabeLesen(); },'chip '+tk.typ); b.title='Antippen: als Text behalten'; E.append(b); });
-  if(p.tokens.length) E.append(el('span','rest',p.text?'→ „'+p.text+'“':'→ (kein Aufgabentext)'));
-  p.warn.forEach(w=>E.append(el('span','warn',w)));
-  return p;
+
+let overrides={};
+function interpret(raw){
+ const target=state.quick!==undefined?state.quick:state.blick==='tag'?state.viewDate:state.wocheOffset?wocheKey():today;
+ const base=target||today;
+ const realWords=/\b(heute|heut|hute|morgen|morgn|mrogen|morgne|in \d+ tagen|übermorgen|übermorgn)\b/i.test(raw);
+ const parsed=areaInput(raw);const p=smart(parsed.text,{heute:realWords?today:base,real:today,ignoriere});p.area=parsed.area||state.area||'Allgemein';
+ if(p.day===undefined)p.day=target;
+ if(p.start!=null&&p.day===null)p.day=overrides.pool||base;
+ if(state.goal)p.goal=state.goal;
+ Object.assign(p,overrides);
+ if(p.day)p.pool=undefined;
+ if(p.start!=null&&p.day===null){p.day=p.pool||base;p.pool=undefined}
+ return p
 }
-const istIdee=raw=>/^\s*(idee|idea)\s*[:\-–]?\s+\S/i.test(raw);
+function eingabeLesen(){
+ const raw=$('#neu').value,E=$('#erkannt');E.replaceChildren();
+ const p=interpret(raw);
+ if(!raw.trim()&&state.quick===undefined)return p;
+ if(istIdee(raw)){p.idee=ideeLesen(raw);E.append(el('span','chip','Ideenbox'));return p}
+ function update(obj){Object.assign(overrides,obj);eingabeLesen()}
+ function chip(t,fn,on){const b=btn(t,fn,'chip'+(on?' chosen':''));E.append(b)}
+ function edit(k,type,v){
+ const f=el('div','editor'),i=el('input');i.type=type;i.value=v;f.append(i);
+ const ok=()=>{if(!i.value||!i.checkValidity())return;const val=k==='day'?i.value:k==='dur'?+i.value:+i.value.slice(0,2)*60+ +i.value.slice(3);if(k==='dur'&&(val<=0||val>1440))return;update(k==='day'?{day:val,pool:null}:k==='start'?{start:val,slot:'',choices:[],day:p.day||today}:{dur:val});ov.schliessen()};
+ f.append(btn('Übernehmen',ok,'btn primär'),btn(k==='day'?'Eingang':'Entfernen',()=>{update(k==='day'?{day:null,pool:null,start:undefined,fest:false,choices:[]}:k==='start'?{start:undefined,fest:false,choices:[],kind:''}:{dur:undefined});ov.schliessen()},'btn leise'));const ov=blatt({day:'Datum',start:'Uhrzeit',dur:'Minuten'}[k],f);i.focus()
+ }
+ if(p.text&&p.text!==raw.trim())E.append(el('b','preview',p.text));
+ E.append(areaRow(p.area,area=>{update({area});$('#neu').focus()}));
+ if(p.text!==raw.trim())chip('Nur Text',()=>update({text:raw.trim(),area:state.area||'Allgemein',day:state.quick!==undefined?state.quick:state.blick==='tag'?state.viewDate:state.wocheOffset?wocheKey():today,slot:'',start:undefined,rep:undefined,prio:false,kind:'',dur:undefined,pool:null,choices:[],tokens:[],warn:[],labels:[],fest:false}));
+ chip(p.day?fmtKurz(p.day):p.pool?'KW '+isoWoche(p.pool):'Eingang',()=>edit('day','date',p.day||p.pool||today));
+ if(p.choices.length&&overrides.start==null)p.choices.forEach(t=>chip(uhr(t),()=>update({start:t,choices:[]}),p.start===t));
+ else chip(p.start!=null?(p.kind?p.kind+' ':'')+uhr(p.start):p.slot||'+ Zeit',()=>edit('start','time',uhr(p.start??540)));
+ chip(p.dur?p.dur+' min':'+ Dauer',()=>edit('dur','number',p.dur||30));
+ chip(p.prio?'★':'☆',()=>update({prio:!p.prio}),p.prio);
+ if(p.goal)chip(goalList().find(g=>g.id===p.goal)?.text||'Ziel',()=>update({goal:null}));
+ p.tokens.filter(t=>['rep','termin','label'].includes(t.typ)).forEach(t=>chip(t.label,()=>{ignoriere.add(t.key);eingabeLesen()}));
+ if(p.kind&&p.start==null)chip(p.kind,()=>update({kind:''}));
+ if(p.start!=null&&p.day&&p.kind!=='Bis'){
+ const all=[...tagesListe(p.day).filter(x=>!istErledigt(x,p.day)&&x.kind!=='Bis'),...(calEvents[p.day]||[]).filter(e=>!e.allDay)];
+ const overlap=t=>all.find(x=>x.start!=null&&x.start<t+(p.dur||30)&&x.start+(x.dur||30)>t);
+ const hit=overlap(p.start);if(hit){E.append(el('span','warn','Überschneidung · '+(hit.title||hit.text)));let t=p.start;while(t<1440&&overlap(t))t+=15;if(t+(p.dur||30)<=1440)chip('Frei '+uhr(t),()=>update({start:t,choices:[]}))}
+ }
+ p.warn.filter(w=>!w.includes('vorbei')||p.start<nowMin()&&p.day===today).forEach(w=>E.append(el('span','warn',w)));
+ return p
+}
+function resetEntry(){state.goal=null;state.quick=undefined;overrides={};ignoriere=new Set();$('#neu').value='';$('#erkannt').replaceChildren()}
 function eingabeAbsenden(){
-  const inp=$('#neu'); const p=eingabeLesen(); if(!p) return;
-  if(p.idee){ if(!p.idee.text){ toast('Da fehlt noch die Idee.'); return; } ideeNeu(p.idee.text,p.idee.art); inp.value=''; ignoriere=new Set(); $('#erkannt').replaceChildren(); toast('In der Ideenbox.'); if(state.blick==='horizont') renderHorizont(); return; } if(!p.text){ if(inp.value.trim()) toast('Da fehlt noch der Aufgabentext.'); return; }
-  const basis=state.blick==='tag'?state.viewDate:today;
-  const o={text:p.text,day:p.day!==undefined?p.day:(p.rep?Schnell.naechstes(p.rep,basis,true):basis)};
-  if(p.prio) o.prio=true; if(p.fest) o.fest=true; if(p.labels.length) o.labels=p.labels; if(p.rep) o.rep=p.rep;
-  if(typeof p.start==='number'&&o.day){ o.start=p.start; o.dur=p.dur||(p.fest?60:30); } else if(p.dur) o.dur=p.dur;
-  if(o.fest&&typeof o.start!=='number'&&o.day){ o.start=540; o.dur=o.dur||60; }
-  addItem(o); inp.value=''; ignoriere=new Set(); $('#erkannt').replaceChildren(); renderAlles();
-  toast((o.day===today?'Heute':o.day?fmtKurz(o.day):'Ohne Tag')+(typeof o.start==='number'?' · '+uhr(o.start):'')+(o.rep?' · ↻':''));
+ const p=eingabeLesen();if(p.idee){if(p.idee.text){ideeNeu(p.idee.text,p.idee.art);resetEntry();toast('Ideenbox')}return}
+ if(!p.text)return toast('Aufgabe fehlt');
+ if(p.fest&&p.start==null)return toast('Uhrzeit fehlt');
+ if(p.prio&&p.day&&tagesListe(p.day).filter(x=>x.prio).length>=3)return toast('Schon drei Prioritäten');
+ if(p.rep&&!p.day)return toast('Startdatum wählen');
+ const o={text:p.text,day:p.day,area:p.area};if(state.area&&state.area!==o.area)state.area=null;for(const k of ['prio','fest','labels','slot','kind','dur','rep','goal','pool','start'])if(p[k]||p[k]===0)o[k]=p[k];
+ addItem(o);resetEntry();if(window.matchMedia?.('(pointer:coarse)').matches)$('#neu').blur();renderAlles();toast((o.day?fmtKurz(o.day):o.pool?'KW '+isoWoche(o.pool):'Eingang')+(o.start!=null?' · '+uhr(o.start):''))
 }
 
-/* ---------- Satz des Tages + Schau ---------- */
+
+const istIdee=raw=>/^\s*(idee|idea)\s*[:\-–]?\s+\S/i.test(raw);
+
 const SATZ_EPOCHE=Date.UTC(2020,0,1);
 function satzDesTages(){ const qs=schatz.filter(q=>(q.text||'').trim()).slice().sort((a,b)=>String(a.id).localeCompare(String(b.id))); if(!qs.length) return null; const ws=(privat.cc||{})[wochenStart(today)]; if(ws&&ws.satz){ const w=qs.find(q=>q.id===ws.satz); if(w) return w; } const tag=Math.floor((Date.parse(today+'T00:00:00Z')-SATZ_EPOCHE)/864e5); return qs[((tag%qs.length)+qs.length)%qs.length]; }
 function openSchau(){ const s=satzDesTages(); if(!s) return; const ov=el('div','schau'); const bx=el('div','schau-in'); bx.append(el('p','schau-t','„'+s.text+'“')); if(s.author) bx.append(el('p','schau-a',s.author)); if(vision.stern&&vision.stern.length){ const st=el('div','schau-s'); vision.stern.forEach(p=>st.append(el('p','',p.text))); bx.append(st); } ov.append(bx); ov.addEventListener('click',()=>ov.remove()); document.body.append(ov); }
@@ -1613,8 +2118,8 @@ function renderMorgen(k,D){
     const w=tagText(G,'wins'); if(w){ hat=true; const p=el('p'); p.append(el('b','','Wins · '),document.createTextNode(w)); g.append(p); }
     const v=tagText(G,'vorsatz'); if(v){ hat=true; const p=el('p'); p.append(el('b','','Vorsatz für heute · '),document.createTextNode(v)); g.append(p); }
     const ab=tagText(G,'abschluss'); if(ab){ hat=true; g.append(isEnc(ab)?el('p','leise','Der Abschluss ist abgelegt.'):(()=>{ const p=el('p'); p.append(document.createTextNode(ab)); return p; })()); }
-    const hs=habits().filter(h=>faelltAuf(h,G)); if(hs.length){ hat=true; g.append(el('p','leise',hs.filter(h=>istErledigt(h,G)).length+' von '+hs.length+' Gewohnheiten gestern')); }
-    if(!hat) g.append(el('p','leise','Noch kein Tagesabschluss von gestern. Was du abends festhältst, steht am nächsten Morgen hier.'));
+    const hs=habits().filter(h=>faelltAuf(h,G)&&level(h)!=='Softline'&&(!tagText(G,'low')||level(h)==='Hardline')); if(hs.length){ hat=true; g.append(el('p','leise',hs.filter(h=>istErledigt(h,G)).length+' von '+hs.length+' Gewohnheiten gestern')); }
+    
     if(!tagText(G,'geschlossen')&&G>=addDays(today,-3)) g.append(btn('Gestern nachholen →',()=>{ state.viewDate=G; state.ritual='abend'; state.ritualSchritt=0; renderTag(); },'btn leise'));
     k.append(g);
     if(vision.stern&&vision.stern.length){ const st=el('div','stern'); vision.stern.forEach(p=>st.append(el('p','',p.text))); k.append(st); }
@@ -1628,7 +2133,7 @@ function renderMorgen(k,D){
     k.append(el('h2','','Metascript'), el('p','hinweis','Wer bin ich – und wer bin ich nicht? Frei heraus, ein paar Zeilen. Was du ablegst, liest nur, wer das Passwort hat.'));
     k.append(feld(D,'meta','…',{rows:3,ablegbar:true,ro}));
     if(!ro) k.append(skizzeBlock(D,'skizze'));
-    navKn(k,async()=>{ const m=tagText(D,'meta'); if(m&&!isEnc(m)&&m.trim()){ const e=await verschluesseln(m); if(e){ setTagText(D,'meta',e); offen.delete(D+'|meta'); } } const sk=tagText(D,'skizze'); if(sk&&!isEnc(sk)&&sitzungsPw){ const e=await encWith(sitzungsPw,unb64(cryptoRec.salt),sk); setTagText(D,'skizze',e); } setTagText(D,'morgenFertig',1); state.ritual='tag'; state.ritualSchritt=0; renderTag(); toast('Guten Tag.'); },()=>{ state.ritualSchritt=1; renderTag(); },'In den Tag');
+    navKn(k,async()=>{ const m=tagText(D,'meta'); if(m&&!isEnc(m)&&m.trim()){ const e=await verschluesseln(m); if(e){ setTagText(D,'meta',e); offen.delete(D+'|meta'); } } const sk=tagText(D,'skizze'); if(sk&&!isEnc(sk)&&sitzungsPw){ const e=await encWith(sitzungsPw,unb64(cryptoRec.salt),sk); setTagText(D,'skizze',e); } setTagText(D,'morgenFertig',1); state.ritual='tag'; state.ritualSchritt=0; renderTag();  },()=>{ state.ritualSchritt=1; renderTag(); },'In den Tag');
   }
 }
 // Skizze: nur auf Geräten mit Stift/Finger sinnvoll, sonst zugeklappt
@@ -1674,7 +2179,7 @@ function renderExamen(k,D){
   if(i===0) k.append(feld(D,'wins','Was ist gelungen? Auch Kleines zählt.',{l:'Wins',ro}));
   if(i===2){
     const abs=tagText(D,'absicht'); if(abs){ const a=el('div','absicht'); a.append(el('span','fl','Deine Absicht'),el('p','',abs)); const w=el('div','chips'); const st=tagText(D,'stand'); [['ja','gehalten'],['nein','nicht gehalten']].forEach(([v,l])=>{ const b=btn(l,()=>{ setTagText(D,'stand',st===v?'':v); renderTag(); },'chip'); b.setAttribute('aria-pressed',String(st===v)); b.disabled=ro; w.append(b); }); a.append(w); k.append(a); }
-    const hs=habits().filter(h=>faelltAuf(h,D)); if(hs.length){ const box=el('div','hab-track'); box.append(el('p','notiz',hs.every(h=>istErledigt(h,D)||istAusgelassen(h,D))?'Gewohnheiten – alle erfasst.':'Gewohnheiten – gemacht oder ausgelassen?'));
+    const hs=habits().filter(h=>faelltAuf(h,D)&&level(h)!=='Softline'&&(!tagText(D,'low')||level(h)==='Hardline')); if(hs.length){ const box=el('div','hab-track'); box.append(el('p','notiz',hs.every(h=>istErledigt(h,D)||istAusgelassen(h,D))?'Gewohnheiten – alle erfasst.':'Gewohnheiten – gemacht oder ausgelassen?'));
       hs.forEach(h=>{ const r=el('div','ht-z'); r.append(el('span','n',h.text)); const w=el('div','w'); const ok=istErledigt(h,D), miss=istAusgelassen(h,D);
         const b1=btn('gemacht',()=>{ setzeErledigt(h,D,!ok); renderTag(); },'chip ja'+(ok?' on':'')); const b2=btn('nicht',()=>{ if(ok) setzeErledigt(h,D,false); setzeAusgelassen(h,D); renderTag(); },'chip nein'+(miss?' on':'')); b1.disabled=b2.disabled=ro; w.append(b1,b2); r.append(w); box.append(r); }); k.append(box); }
     const li=tagesListe(D); if(li.length) k.append(el('p','leise','Dein Tag · '+li.filter(x=>istErledigt(x,D)).length+' von '+li.length+' Vorhaben erledigt'));
@@ -1779,30 +2284,7 @@ function ideenKarte(){
 /* ===== woche.js ===== */
 /* ===================== WOCHE: sieben Tage, drei Ziele, sonntags das Command Center ===================== */
 function wocheKey(){ return addDays(wochenStart(today),state.wocheOffset*7); }
-function renderWoche(){
-  const root=$('#blick-woche'); root.replaceChildren(); const W=wocheKey();
-  const kopf=el('div','kopf'); const h1=el('h1','','Woche'); const nav=el('div','tagnav');
-  const lab=btn('KW '+isoWoche(W)+' · '+fmtKurz(W).replace(/^\S+ /,'')+' – '+fmtKurz(addDays(W,6)).replace(/^\S+ /,''),()=>{ state.wocheOffset=0; renderWoche(); },'datum');
-  nav.append(btn('‹',()=>{ state.wocheOffset--; renderWoche(); },'pfeil'),lab,btn('›',()=>{ state.wocheOffset++; renderWoche(); },'pfeil')); kopf.append(h1,nav); root.append(kopf);
-  if(state.cc){ renderCC(root); return; }
-  // Ziele
-  const z=el('div','ziele'); const zk=el('div','zk'); zk.append(el('div','ebr',state.wocheOffset===0?'Diese Woche':state.wocheOffset===1?'Nächste Woche':'Ziele'));
-  const rec=ccRec(ccPlanWoche()); const prevRec=ccRec(W);
-  if(state.wocheOffset===0&&!rec&&ccFaellig()) zk.append(btn('Command Center',()=>{ state.cc={schritt:0}; renderWoche(); },'btn primär klein')); else zk.append(btn(rec?'Command Center ✓':'Command Center',()=>{ state.cc={schritt:0}; renderWoche(); },'btn leise klein'));
-  z.append(zk);
-  const ziele=wochenZiele(W);
-  if(!ziele.length) z.append(el('p','leer','Noch keine Ziele für diese Woche.'));
-  ziele.forEach(g=>{ const p=el('div','ziel'+(g.done?' ok':'')); const i=btn('',()=>{ g.done=!g.done; saveItems(); renderWoche(); },'zi'); i.setAttribute('aria-label','Ziel erreicht'); const t=btn(g.text,()=>zielEdit(g),'zt'); p.append(i,t); z.append(p); });
-  if(ziele.length<5) z.append(btn('+ Ziel',()=>zielEdit(null,W),'chip')); root.append(z);
-  // Tage
-  const L=el('div','liste woche'); for(let i=0;i<7;i++){ const d=addDays(W,i); const g=el('section','wtag'+(d===today?' heute':'')+(d<today?' vorbei':'')); g.dataset.day=d;
-    const h=el('div','wtag-h'); const li=tagesListe(d); h.append(el('span','t',(d===today?'Heute · ':d===addDays(today,1)?'Morgen · ':'')+WDN[isoWd(d)]+' '+vonYmd(d).getDate()+'.'),btn('+',()=>editor(null,{day:d}),'plus')); g.append(h);
-    const zeilen=[]; (calEvents[d]||[]).forEach(ev=>zeilen.push({s:ev.allDay?-1:ev.start,n:kalZeile(d,ev)})); li.filter(sichtbar).forEach(x=>zeilen.push({s:typeof x.start==='number'?x.start:-2,n:zeile(x,d)})); zeilen.sort((a,b)=>a.s-b.s).forEach(r=>g.append(r.n));
-    if(!zeilen.length) g.classList.add('leer'); L.append(g); }
-  root.append(L);
-  const ot=ohneTag().filter(sichtbar); if(ot.length){ const ab=el('div','abschn'); ab.append(el('h3','','Ohne Tag'),el('small','',String(ot.length))); root.append(ab); const L2=el('div','liste'); const box=el('div','ohnezeit'); ot.forEach(x=>box.append(zeile(x,null))); L2.append(box); root.append(L2); }
-  if(prevRec&&prevRec.satz){ const s=schatz.find(q=>q.id===prevRec.satz); if(s) root.append(el('p','satz','„'+s.text+'“')); }
-}
+
 function zielEdit(g,W){
   const f=el('div','editor'); const t=el('input'); t.type='text'; t.value=g?g.text:''; t.placeholder='Ein Ziel in einem Satz'; const lab=el('label','','Ziel'); lab.append(t); f.append(lab);
   const akt=el('div','akt'); akt.append(btn(g?'Speichern':'Anlegen',()=>{ const v=t.value.trim(); if(!v) return; if(g){ g.text=v; } else items.push(neuesItem({text:v,kind:'goal',week:W,day:null})); saveItems(); ov.schliessen(); renderAlles(); },'btn primär'));
@@ -1814,13 +2296,15 @@ function zielEdit(g,W){
 function quartalInfo(){ const d=vonYmd(today); const q=Math.floor(d.getMonth()/3); const ende=new Date(d.getFullYear(),q*3+3,0,12); return {q:q+1,rest:Math.round((ende-d)/864e5)}; }
 function renderHorizont(){
   const root=$('#blick-horizont'); root.replaceChildren(); const qi=quartalInfo();
-  const kopf=el('div','kopf'); kopf.append(el('h1','','Horizont'),el('span','datum','Q'+qi.q+' '+today.slice(0,4)+' · noch '+qi.rest+' Tage')); root.append(kopf);
-  const st=el('div','stern-box'); if(vision.stern.length) vision.stern.forEach(p=>{ const b=btn(p.text,()=>sternEdit(p),'stern-z'); st.append(b); }); else st.append(el('p','leer','Worauf läuft alles hinaus? Antippen und in einem Satz sagen.'));
+  const kopf=el('div','kopf'); kopf.append(el('h1','','Kompass'),el('span','datum','Q'+qi.q+' '+today.slice(0,4)+' · noch '+qi.rest+' Tage'),settingsButton()); root.append(kopf);
+  const W=ccPlanWoche();
+  root.append(btn('Command Center   ·   KW '+isoWoche(W)+'   ›',()=>commandCenter(W),'readbar'));
+  const st=el('div','stern-box'); if(vision.stern.length) vision.stern.forEach(p=>{ const b=btn(p.text,()=>sternEdit(p),'stern-z'); st.append(b); }); else st.append(el('p','leer','Nordstern'));
   const sa=el('div','akt klein'); sa.append(btn('+ Satz',()=>sternEdit(null),'chip')); if(vision.prosa) sa.append(btn('Vision lesen',prosaLesen,'chip')); else sa.append(btn('Vision schreiben',prosaLesen,'chip')); st.append(sa); root.append(st);
-  const ebene=(titel,liste,art)=>{ const e=el('div','ebene'); e.append(el('h4','',titel)); if(!liste.length) e.append(el('p','leer','noch nichts festgelegt')); liste.forEach(p=>{ const z=el('div','ziel'+(p.done?' ok':'')); z.append(btn('',()=>{ p.done=!p.done; saveVision(); renderHorizont(); },'zi'),btn(p.text,()=>zielEditH(p,art),'zt')); e.append(z); }); e.append(btn('+ Ziel',()=>zielEditH(null,art),'chip')); root.append(e); };
+  const ebene=(titel,liste,art)=>{ const e=el('div','ebene'); e.append(el('h4','',titel)); if(!liste.length) e.append(el('p','leer','noch nichts festgelegt')); liste.forEach(p=>{ const z=el('div','ziel'+(p.done?' ok':'')); z.append(btn('',()=>{ p.done=!p.done; saveVision(); renderHorizont(); },'zi'),btn(p.text,()=>zielEditH(p,art),'zt'),btn('+ Aufgabe',()=>{goDate(today);quick(today,p.id)},'chip')); e.append(z); }); e.append(btn('+ Ziel',()=>zielEditH(null,art),'chip')); root.append(e); };
   ebene('Jahr '+today.slice(0,4),vision.jahr,'jahr'); ebene('Quartal '+qi.q,vision.quartal,'quartal');
   root.append(ideenKarte());
-  root.append(el('p','leise','Wochenziele leben im Woche-Blick. Hier steht nur, wohin es geht.'));
+
 }
 function sternEdit(p){ askText({title:p?'Nordstern':'Ein Satz für den Nordstern',value:p?p.text:'',mehrzeilig:true,ok:'Speichern'}).then(r=>{ if(!r) return; const v=r.text.trim(); if(p){ if(v) p.text=v; else vision.stern=vision.stern.filter(x=>x!==p); } else if(v) vision.stern.push({id:uid(),text:v}); saveVision(); renderHorizont(); }); }
 function zielEditH(p,art){ askText({title:p?'Ziel':'Neues Ziel',value:p?p.text:'',ok:'Speichern',note:'Leer speichern löscht das Ziel.'}).then(r=>{ if(!r) return; const v=r.text.trim(); const l=vision[art]; if(p){ if(v) p.text=v; else vision[art]=l.filter(x=>x!==p); } else if(v) l.push({id:uid(),text:v,done:false}); saveVision(); renderHorizont(); }); }
@@ -1910,22 +2394,27 @@ function ccFeld(rec,key,ph,opts){
   const val=rec[key]; const k='cc|'+rec._w+'|'+key;
   if(isEnc(val)&&!offen.has(k)){ const m=el('div','maske'); m.append(el('span','','· · · · ·'),el('span','fl','abgelegt')); w.append(m); const akt=el('div','akt klein'); akt.append(btn('öffnen',async()=>{ const t=await entschluesseln(val); if(t==null) return; offen.set(k,t); renderWoche(); },'chip')); w.append(akt); return w; }
   const ta=el('textarea','ta'); ta.rows=opts.rows||2; ta.placeholder=ph||''; ta.value=isEnc(val)?offen.get(k):(val||''); ta.setAttribute('aria-label',opts.l||CC_SCHRITTE.find(s=>s.id===key)?.t||key);
-  let t=null; ta.addEventListener('input',()=>{ wachsen(ta); clearTimeout(t); t=setTimeout(async()=>{ if(isEnc(rec[key])||offen.has(k)){ offen.set(k,ta.value); if(sitzungsPw){ rec[key]=ta.value.trim()?await encWith(sitzungsPw,unb64(cryptoRec.salt),ta.value):''; } } else rec[key]=ta.value; savePrivat(); },350); });
+  let t=null; ta.addEventListener('input',()=>{ wachsen(ta); clearTimeout(t);
+  if(!isEnc(rec[key])&&!offen.has(k)){rec[key]=ta.value;savePrivat();return}
+  offen.set(k,ta.value);
+  t=setTimeout(async()=>{ if(isEnc(rec[key])||offen.has(k)){ offen.set(k,ta.value); if(sitzungsPw){ rec[key]=ta.value.trim()?await encWith(sitzungsPw,unb64(cryptoRec.salt),ta.value):''; } } else rec[key]=ta.value; savePrivat(); },350); });
   w.append(ta); setTimeout(()=>wachsen(ta),0);
   if(opts.ablegbar){ const akt=el('div','akt klein'); if(!isEnc(val)) akt.append(btn('ablegen',async()=>{ const txt=ta.value; if(!txt.trim()){ toast('Hier steht noch nichts.'); return; } const e=await verschluesseln(txt); if(!e) return; rec[key]=e; offen.set(k,txt); savePrivat(); toast('Abgelegt.'); renderWoche(); },'chip')); else akt.append(btn('schließen',()=>{ offen.delete(k); renderWoche(); },'chip')); w.append(akt); }
   return w;
 }
 function renderCC(root){
-  const W=ccPlanWoche(), R=addDays(W,-7); privat.cc=privat.cc||{}; const rec=privat.cc[W]||(privat.cc[W]={}); rec._w=W;
-  const i=state.cc.schritt, S=CC_SCHRITTE[i]; const tage7=[]; for(let k=0;k<7;k++) tage7.push(addDays(R,k));
+  const W=wocheKey(), R=addDays(W,-7); privat.cc=privat.cc||{}; const rec=privat.cc[W]||(privat.cc[W]={}); rec._w=W;
+  const i=state.cc.schritt, S=CC_SCHRITTE[i];
+  if(rec.step!==i){rec.step=i;savePrivat()}
+  root.append(btn('‹ Woche',()=>{state.cc=null;renderWoche()},'chip')); const tage7=[]; for(let k=0;k<7;k++) tage7.push(addDays(R,k));
   const k=el('div','jetzt cc'); k.append(el('div','ebr','Command Center · KW '+isoWoche(W)+' · '+(i+1)+' / 6'));
   const pr=el('div','ccp'); CC_SCHRITTE.forEach((s,n)=>{ const b=btn(s.t,()=>{ state.cc.schritt=n; renderWoche(); },'ccd'+(n===i?' on':'')+(rec[s.id]&&String(rec[s.id]).trim?' voll':'')); b.setAttribute('aria-current',n===i?'step':'false'); pr.append(b); }); k.append(pr);
   k.append(el('h2','',S.t), el('p','hinweis',S.f));
   if(S.id==='wins'){
     const g=el('div','gestern'); let hat=false;
     tage7.forEach(d=>{ const w=tagText(d,'wins'); if(w){ hat=true; const p=el('p'); p.append(el('b','',WDN[isoWd(d)].slice(0,2)+' · '),document.createTextNode(w)); g.append(p); } });
-    const hs=habits(); if(hs.length){ let ok=0,soll=0; hs.forEach(h=>tage7.forEach(d=>{ if(d<=today&&faelltAuf(h,d)){ soll++; if(istErledigt(h,d)) ok++; } })); g.append(el('p','leise','Gewohnheiten: '+ok+' von '+soll+' · '+tage7.reduce((a,d)=>a+tagesListe(d).filter(x=>istErledigt(x,d)).length,0)+' Vorhaben erledigt')); hat=true; }
-    if(!hat) g.append(el('p','leise','Keine Wins festgehalten – der Tagesabschluss sammelt sie.')); k.append(g);
+    const hs=habits().filter(h=>level(h)!=='Softline'); if(hs.length){ let ok=0,soll=0; hs.forEach(h=>tage7.forEach(d=>{ if(d<=today&&faelltAuf(h,d)&&(!tagText(d,'low')||level(h)==='Hardline')&&(d<today||istErledigt(h,d)||istAusgelassen(h,d))){ soll++; if(istErledigt(h,d)) ok++; } })); g.append(el('p','leise','Gewohnheiten: '+ok+' von '+soll+' · '+tage7.reduce((a,d)=>a+tagesListe(d).filter(x=>istErledigt(x,d)).length,0)+' Vorhaben erledigt')); hat=true; }
+     k.append(g);
     k.append(ccFeld(rec,'wins','Fortschritte, Einsichten, kleine Siege …',{rows:4}));
   }
   if(S.id==='quart'){
@@ -1941,12 +2430,12 @@ function renderCC(root){
     k.append(el('div','fl','Wochenziele KW '+isoWoche(W)));
     const ziele=wochenZiele(W); ziele.forEach(g=>{ const z=el('div','ziel'+(g.done?' ok':'')); z.append(btn('',()=>{ g.done=!g.done; saveItems(); renderWoche(); },'zi'),btn(g.text,()=>zielEdit(g),'zt')); k.append(z); });
     k.append(btn('+ Wochenziel',()=>zielEdit(null,W),'chip'));
-    k.append(btn('Zeiten in der Woche setzen →',()=>{ state.cc=null; state.wocheOffset=Math.round((vonYmd(W)-vonYmd(wochenStart(today)))/6048e5); renderWoche(); },'btn leise klein'));
+    distribute(k,W,true);k.append(btn('Wochenkalender ›',()=>{ state.cc=null; state.wocheOffset=Math.round((vonYmd(W)-vonYmd(wochenStart(today)))/6048e5); renderWoche(); },'btn leise klein'));
   }
   if(S.id==='staq'){
     const hs=habits(); if(!hs.length) k.append(el('p','leer','Noch keine Gewohnheiten.'));
-    hs.forEach(h=>{ const q=habitQuote(h,28); const z=el('div','ht-z'); z.append(el('span','n',h.text+(h.cat?' · '+h.cat:''))); const w=el('div','w'); w.append(el('span','leise','Kette '+kette(h)+' · '+q.ok+'/'+q.soll)); w.append(btn('ändern',()=>editor(h),'chip klein')); z.append(w); k.append(z); });
-    k.append(btn('+ Gewohnheit',()=>editor(null,{habit:true}),'chip'));
+    hs.forEach(h=>{ const q=habitQuote(h,28); const z=el('div','ht-z'); z.append(el('span','n',h.text+(h.cat?' · '+h.cat:''))); const w=el('div','w'); w.append(el('span','leise',level(h)==='Softline'?'Optional':'Kette '+kette(h)+' · '+q.ok+'/'+q.soll)); w.append(btn('ändern',()=>editor(h),'chip klein')); z.append(w); k.append(z); });
+    k.append(btn('Gewohnheiten · '+habits().length+'/6',manage,'chip'));
     k.append(ccFeld(rec,'staq','Was ändere ich für diese Woche? Feiertage, Fristen, besondere Umstände …',{rows:3}));
   }
   if(S.id==='meta'){
@@ -1960,7 +2449,7 @@ function renderCC(root){
   }
   const akt=el('div','akt');
   if(i<5) akt.append(btn('Weiter · '+CC_SCHRITTE[i+1].t,()=>{ state.cc.schritt=i+1; renderWoche(); },'btn primär'));
-  else akt.append(btn('Die Woche steht',async()=>{ for(const key of ['scan','meta','msg']){ const v=rec[key]; if(v&&!isEnc(v)&&String(v).trim()&&sitzungsPw){ rec[key]=await encWith(sitzungsPw,unb64(cryptoRec.salt),v); offen.delete('cc|'+W+'|'+key); } } rec.fertig=new Date().toISOString(); delete rec._w; savePrivat(); state.cc=null; state.wocheOffset=0; renderWoche(); toast('Die Woche steht.'); },'btn primär'));
+  else akt.append(btn('Die Woche steht',async()=>{ for(const key of ['scan','meta','msg']){ const v=rec[key]; if(v&&!isEnc(v)&&String(v).trim()&&sitzungsPw){ rec[key]=await encWith(sitzungsPw,unb64(cryptoRec.salt),v); offen.delete('cc|'+W+'|'+key); } } delete rec.step;rec.fertig=new Date().toISOString(); delete rec._w; savePrivat(); state.cc=null; renderWoche(); },'btn primär'));
   if(i>0) akt.append(btn('Zurück',()=>{ state.cc.schritt=i-1; renderWoche(); },'btn leise')); else akt.append(btn('Später',()=>{ delete rec._w; savePrivat(); state.cc=null; renderWoche(); },'btn leise'));
   k.append(akt); root.append(k);
 }
@@ -1976,11 +2465,12 @@ function openExamen(){ document.querySelectorAll('.geb-overlay,.ang-overlay').fo
 function renderGebet(){
   const root=$('#blick-gebet'); root.replaceChildren(); loadAng(); const hr=ang.lang==='hr';
   const kopf=el('div','kopf'); const h1=el('h1','',hr?'Molitva':'Gebet'); armSecret(h1,()=>{ ang.lang=hr?'de':'hr'; saveAng(); renderGebet(); }); h1.title='Lange halten: Sprache wechseln';
-  let nx=null; try{ nx=nextAngelus(); }catch(e){} kopf.append(h1,el('span','datum',nx?'Angelus '+nx.time:WDN[isoWd(today)])); root.append(kopf);
+  let nx=null; try{ nx=nextAngelus(); }catch(e){} kopf.append(h1,el('span','datum',nx?'Angelus '+nx.time:WDN[isoWd(today)]),settingsButton()); root.append(kopf);
   const L=el('div','liste gebet');
   const karte=(titel,sub,fn,done,extra)=>{ const b=btn('',fn,'gk'+(done?' done':'')); const t=el('span','gt',titel); b.append(t); if(sub) b.append(el('span','gs',sub)); if(extra) b.append(extra); if(done) b.append(el('span','gck','✓')); L.append(b); return b; };
   // Tageslesungen
-  const gc=read(K.gospel,{})[today]; karte(hr?'Evanđelje dana':'Tagesevangelium',gc&&gc.stelle?gc.stelle:(cfg.bote?'':'braucht den Boten'),()=>lesungOeffnen(),false);
+  root.append(viewStrip(['DE','HR','LA'],['de','hr','la'].indexOf(ang.lang),i=>{ang.lang=cfg.readLang=['de','hr','la'][i];saveCfg();saveAng();renderGebet()}));
+  karte(hr?'Dnevna čitanja':ang.lang==='la'?'Lectiones':'Tageslesungen',(cfg.readLang||'de').toUpperCase(),()=>lesungOeffnen(today),!!tagText(today,'readDone'));
   // Angelus
   const a=el('div','gk statisch'); a.append(el('span','gt',hr?'Anđeo Gospodnji':'Angelus')); const times=el('div','chips'); ang.times.slice().sort().forEach(t=>{ const b=btn(t,()=>openAngelus(t),'chip'+(angPrayed(t)?' ok':'')+(nx&&t===nx.time&&nx.today?' next':'')); times.append(b); }); a.append(times); L.append(a);
   const kru=krunicaToday(); karte('Krunica',hr?kru.hr:kru.de,()=>openKrunica(null),krunicaPrayed());
@@ -1992,6 +2482,7 @@ function renderGebet(){
   const b=medjAktuell(); const dat=b&&b.date?fmtKurz(b.date):''; karte(hr?'Poruka iz Međugorja':'Botschaft aus Medjugorje',dat,()=>openMedjugorje(),false,medjNeu()?el('span','neu',hr?'novo':'neu'):null);
   karte('Gewissenserforschung',tagText(today,'geschlossen')?'heute geschehen':'abends',()=>openExamen(),!!tagText(today,'geschlossen'));
   root.append(L);
+  root.append(btn('Gebetsanliegen   ›',intentions,'readbar'));
   // Sieben Tage
   const strip=el('div','strip'); strip.append(el('span','fl','7 Tage'));
   for(let i=6;i>=0;i--){ const kd=addDays(today,-i); const n=((ang.log&&ang.log[kd])||[]).length+['lit','kru','gross','psalm','michael','weihe'].reduce((z,k)=>z+(((ang[k]||{})[kd])?1:0),0); const lvl=n===0?0:n<=1?1:n<=2?2:n<=3?3:4; const d=el('span','sd l'+lvl); d.title=fmtKurz(kd); strip.append(d); }
@@ -2005,31 +2496,66 @@ function cleanText(t){ return String(t||'').replace(/<br\s*\/?>/gi,'\n').replace
 function rText(v){ const raw=String(v||''); if(/(?:wrong param|Reader Evangelizo|<\s*!doctype|<\s*(?:html|script|iframe)\b|\b(?:Fatal error|Warning):)/i.test(raw)) return ''; const e=document.createElement('textarea'); e.innerHTML=cleanText(raw); return e.value.trim(); }
 function rSafeURL(v){ try{ const u=new URL(v); return u.protocol==='https:'?u.href:''; }catch(e){ return ''; } }
 function extractStelle(v){ const lines=rText(v).split('\n').slice(0,8); for(const line of lines){ const m=line.match(/\b((?:[1-3]\.?(?:\s+)?)?[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]+\.?\s+\d{1,3}(?:\s*\(\d{1,3}\))?\s*[,.:]\s*\d{1,3}[a-z]{0,3}(?:\s*[-–—.,;]\s*\d{1,3}[a-z]{0,3})*)/); if(m) return m[1].replace(/\s+/g,' ').replace(/[.,;]$/,'').trim(); } return ''; }
-async function holeLesung(date){
+async function holeLesung(date,lang='de'){
   if(!cfg.bote) return {error:true,grund:'bote'};
-  const j=await holeJSON(boteBasis()+'/evangelium?date='+date,35000); if(!j||j.error) return {error:true};
-  const g=j.gospel||j; const teile=(Array.isArray(j.teile)?j.teile:Array.isArray(g.teile)?g.teile:[]).map(t=>({code:t.code,label:rText(t.label),stelle:extractStelle(t.stelle||t.reference||t.reference_displayed||t.title)||extractStelle(t.text),text:rText(t.text)})).filter(t=>t.text);
-  const ev=teile.find(t=>t.code==='GSP'); const text=rText(g.text)||(ev?ev.text:''); if(!text) return {error:true};
+  const j=await holeJSON(boteBasis()+'/evangelium?date='+date+'&lang='+lang,15000); if(!j||j.error) return {error:true};
+  const g=j.gospel||j;const reported=(j.lang||g.lang||j.language||g.language||'de').toLowerCase().split('-')[0];if(reported!==lang||j.date&&j.date!==date)return {error:true}; const teile=(Array.isArray(j.teile)?j.teile:Array.isArray(g.teile)?g.teile:[]).map(t=>({code:t.code,label:rText(t.label),stelle:extractStelle(t.stelle||t.reference||t.reference_displayed||t.title)||extractStelle(t.text),text:rText(t.text)})).filter(t=>t.text);
+  const ev=teile.find(t=>t.code==='GSP'); const text=rText(g.text)||(ev?ev.text:teile[0]?.text); if(!text) return {error:true};
   return {schema:2,date,ref:rText(g.ref)||'Tagesevangelium',stelle:extractStelle(g.stelle||g.reference_displayed||g.reference)||(ev?ev.stelle:'')||extractStelle(g.text),title:rText(g.title),text,teile,source:rText(j.source||g.source)||'Evangelium Tag für Tag',url:rSafeURL(j.url||g.url)};
 }
 async function holePapst(date){ if(!cfg.bote) return null; const d=await holeJSON(boteBasis()+'/papst?date='+encodeURIComponent(date),35000); if(d&&!d.error&&rText(d.text)&&(!d.date||d.date===date)) return d; return null; }
-let lesungTeil=null;
-async function lesungOeffnen(){
-  const f=el('div','lesung'); const status=el('p','leise',''); const kopf=el('div','lesung-k'); const text=el('div','lesung-t'); const papst=el('div','lesung-p'); f.append(status,kopf,text,papst);
-  const ov=blatt('Tageslesungen',f,{cls:'hoch'});
-  const store=read(K.gospel,{}); let d=store[today];
-  const malen=()=>{ kopf.replaceChildren(); text.replaceChildren(); if(!d){ return; } const teile=d.teile||[]; if(!teile.some(t=>t.code===lesungTeil)) lesungTeil=null;
-    if(teile.length>1){ const ch=el('div','chips'); teile.forEach(t=>{ const b=btn(t.label||t.code,()=>{ lesungTeil=t.code; malen(); },'chip'); b.setAttribute('aria-pressed',String(t.code===(lesungTeil||'GSP'))); ch.append(b); }); kopf.append(ch); }
-    const akt=teile.find(t=>t.code===(lesungTeil||'GSP')); const st=akt?akt.stelle:d.stelle; kopf.append(el('div','fl',(akt?akt.label:d.ref)+(st?' · '+st:''))); if(d.title&&!akt) kopf.append(el('h4','',d.title));
-    (akt?akt.text:d.text).split(/\n{2,}/).forEach(p=>text.append(el('p','',p)));
-    const q=el('p','quelle','Quelle: '+(d.source||'Evangelium Tag für Tag')+' · '); const a=el('a','',d.url?'Quelle öffnen':'Vatican News'); a.href=d.url||('https://www.vaticannews.va/de/tagesevangelium-und-tagesliturgie/'+today.replace(/-/g,'/')+'.html'); a.target='_blank'; a.rel='noopener noreferrer'; q.append(a); text.append(q);
-    papst.replaceChildren(); if(d.papst){ papst.append(el('div','fl',d.papst.kind==='pope'?'Worte der Päpste':'Geistlicher Kommentar')); rText(d.papst.text).split(/\n{2,}/).forEach(p=>papst.append(el('p','',p))); const s=[rText(d.papst.author),rText(d.papst.quelle),rText(d.papst.source)].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' · '); if(s) papst.append(el('p','quelle',s)); } };
-  if(d&&d.text){ malen(); status.textContent='Gespeichert'; } else { status.textContent=cfg.bote?'Lädt …':'Für die Lesungen braucht es den Boten (unter „Mehr“ eintragen).'; }
-  if(!cfg.bote) return;
-  const neu=await holeLesung(today);
-  if(neu&&!neu.error){ d=neu; const st=read(K.gospel,{}); st[today]=d; const keys=Object.keys(st).sort(); while(keys.length>10) delete st[keys.shift()]; write(K.gospel,st); status.textContent=''; malen(); const p=await holePapst(today); if(p){ d.papst=p; const st2=read(K.gospel,{}); if(st2[today]){ st2[today].papst=p; write(K.gospel,st2); } malen(); } }
-  else status.textContent=d?'Offline – gespeicherter Text':'Lesungen nicht erreichbar. Ist der Bote eingetragen und läuft er?';
-  if(state.blick==='gebet') renderGebet();
+
+function prayerLog(key,D,ok){
+ habits().filter(h=>h.link===key&&faelltAuf(h,D)).forEach(h=>setzeErledigt(h,D,ok))
+}
+function lesungOeffnen(D=today){
+ const f=el('div','lesung');let lang=cfg.readLang||'de',code='GSP',parallel='',cycle=0;
+ const ov=blatt('',f,{cls:'hoch reader'});
+ const key=l=>D+'-'+l;
+ function store(l,d,date=D){
+ const data=read(K.gospel,{});data[date+'-'+l]=d;
+ const old=Object.keys(data).filter(k=>!data[k]?.own).sort();while(old.length>45)delete data[old.shift()];write(K.gospel,data)
+ }
+ function saved(l){const data=read(K.gospel,{});return data[key(l)]||(l==='de'?data[D]:null)}
+ function parts(d){return d?.teile?.length?d.teile:d?.text?[{code:'GSP',text:d.text,stelle:d.stelle,label:d.ref}]:[]}
+ function paint(pending=false){
+ f.replaceChildren();const head=line(fmtKurz(D),btn('Fertig',()=>ov.schliessen(),'chip'));head.prepend(btn('‹',()=>{ov.schliessen();lesungOeffnen(addDays(D,-1))},'arrow'));head.append(btn('›',()=>{ov.schliessen();lesungOeffnen(addDays(D,1))},'arrow'));f.append(head);
+ const langs=['de','hr','la'];f.append(viewStrip(['Deutsch','Hrvatski','Latina'],langs.indexOf(lang),i=>{lang=cfg.readLang=langs[i];saveCfg();parallel='';load()}));
+ const d=saved(lang),parts1=parts(d);
+ if(parts1.length&&!parts1.some(t=>t.code===code))code=parts1[0].code;
+ const tabs=el('div','chips');if(parts1.length>1)parts1.forEach(t=>tabs.append(btn(t.label||t.code,()=>{code=t.code;paint()},'chip'+(code===t.code?' chosen':''))));f.append(tabs);
+ const bar=el('div','akt');for(const l of langs.filter(l=>l!==lang))bar.append(btn((parallel===l?'− ':'+ ')+l.toUpperCase(),()=>{parallel=parallel===l?'':l;load()},'chip'));for(const n of [-1,1])bar.append(btn(n===1?'A+':'A−',()=>{cfg.fontRead=Math.min(32,Math.max(16,(cfg.fontRead||20)+n*2));saveCfg();paint()},'chip'));f.append(bar);
+ const grid=el('div','readingGrid');f.append(grid);
+ for(const l of [lang,parallel].filter(Boolean)){
+ const a=saved(l),t=parts(a).find(q=>q.code===code),section=el('section','textPart');grid.append(section);
+ section.lang=l;section.style.fontSize=(cfg.fontRead||20)+'px';
+ section.append(el('small','',l.toUpperCase()+' · '+(t?.stelle||t?.label||'')));
+ if(t)for(const para of t.text.split(/\n+/))section.append(el('p','',para));
+ else section.append(el('p','hinweis',pending?'Lädt …':'Keine Fassung gespeichert'));
+ const link=el('a','chip',a?.source||({de:'Vatican News',hr:'HKM · Liturgija dana',la:'Nova Vulgata'})[l]);link.rel='noopener noreferrer';link.target='_blank';link.href=rSafeURL(a?.url)||({de:'https://www.vaticannews.va/de/tagesevangelium-und-tagesliturgie/'+D.replaceAll('-','/')+'.html',hr:'https://hkm.hr/liturgija-dana/',la:'https://www.vatican.va/latin/latin_bible.html'})[l];section.append(link);
+ section.append(btn(t?'Text bearbeiten':'+ Text',async()=>{
+ const data=saved(l),arr=parts(data).slice(),idx=arr.findIndex(q=>q.code===code);
+ const r=await askText({title:l.toUpperCase()+' · '+fmtKurz(D),mehrzeilig:true,value:arr[idx]?.text||'',ok:'Speichern'});if(!r?.text.trim())return;
+ const rec={code,text:r.text.trim(),label:arr[idx]?.label||parts1.find(q=>q.code===code)?.label||code};if(idx<0)arr.push(rec);else arr[idx]=rec;store(l,{date:D,teile:arr,own:true});paint()
+ },'chip'))
+ }
+ if(d?.papst?.text){const details=el('details','fertig');details.append(el('summary','','Kommentar'),el('p','',d.papst.text));f.append(details)}
+ if(cfg.bote){const more=btn('7 Tage offline',async()=>{more.disabled=true;const date=D,l=lang;let count=0;
+ for(let i=0;i<7;i++){const day=addDays(date,i);if(read(K.gospel,{})[day+'-'+l])count++;else{const v=await holeLesung(day,l).catch(()=>null);if(v&&!v.error){store(l,v,day);count++}}more.textContent=count+' / 7'}
+ more.disabled=false;toast(count+' von 7 Tagen · '+l.toUpperCase())},'chip');f.append(more)}
+ const done=tagText(D,'readDone');f.append(btn(done?'✓ Gelesen':'Gelesen',()=>{setTagText(D,'readDone',done?0:1);prayerLog('reading',D,!done);renderHeute();ov.schliessen()},'btn primär'))
+ }
+ async function load(){
+ const seq=++cycle;paint(!!cfg.bote);if(!cfg.bote)return;
+ await Promise.all([lang,parallel].filter(Boolean).map(async l=>{
+ if(saved(l)?.own)return;const d=await holeLesung(D,l).catch(()=>null);
+ if(!d||d.error||saved(l)?.own)return;
+ if(l==='de'&&saved(l)?.papst)d.papst=saved(l).papst;store(l,d);
+ if(seq===cycle)paint();
+ if(l==='de'){const c=await holePapst(D).catch(()=>null);if(c&&!saved(l)?.own){d.papst=c;store(l,d)}}
+ }));if(seq===cycle)paint()
+ }
+ load()
 }
 
 
@@ -2147,7 +2673,7 @@ async function lesungOeffnen(){
     loadAng();
     const l=ang.log[today]||[];
     ang.log[today] = l.includes(t) ? l.filter(x=>x!==t) : l.concat(t);
-    if(!ang.log[today].length) delete ang.log[today];
+    if(!ang.log[today].length) delete ang.log[today];prayerLog('log',today,!!ang.log[today]);
     // Nur die letzten Wochen behalten
     const cut=addDays(today,-40);
     Object.keys(ang.log).forEach(k=>{ if(k<cut) delete ang.log[k]; });
@@ -2315,7 +2841,7 @@ async function lesungOeffnen(){
   function markLit(){
     loadAng();
     ang.lit=ang.lit||{};
-    if(ang.lit[today]) delete ang.lit[today]; else ang.lit[today]=true;
+    if(ang.lit[today]) delete ang.lit[today]; else ang.lit[today]=true;prayerLog('lit',today,!!ang.lit[today]);
     const cut=addDays(today,-40);
     Object.keys(ang.lit).forEach(k=>{ if(k<cut) delete ang.lit[k]; });
     saveAng(); renderHeute();
@@ -2348,7 +2874,7 @@ async function lesungOeffnen(){
   const michPrayed=()=>((loadAng().michael||{})[today]===true);
   function michMark(){
     loadAng(); ang.michael=ang.michael||{};
-    if(ang.michael[today]) delete ang.michael[today]; else ang.michael[today]=true;
+    if(ang.michael[today]) delete ang.michael[today]; else ang.michael[today]=true;prayerLog('michael',today,!!ang.michael[today]);
     saveAng();
   }
   function openMichael(){
@@ -2481,7 +3007,7 @@ async function lesungOeffnen(){
   const weihePrayed=()=>((loadAng().weihe||{})[today]===true);
   function weiheMark(){
     loadAng(); ang.weihe=ang.weihe||{};
-    if(ang.weihe[today]) delete ang.weihe[today]; else ang.weihe[today]=true;
+    if(ang.weihe[today]) delete ang.weihe[today]; else ang.weihe[today]=true;prayerLog('weihe',today,!!ang.weihe[today]);
     saveAng();
   }
   function openWeihe(){
@@ -2599,7 +3125,7 @@ async function lesungOeffnen(){
   const psPrayed=()=>((loadAng().psalm||{})[today]===true);
   function psMark(){
     loadAng(); ang.psalm=ang.psalm||{};
-    if(ang.psalm[today]) delete ang.psalm[today]; else ang.psalm[today]=true;
+    if(ang.psalm[today]) delete ang.psalm[today]; else ang.psalm[today]=true;prayerLog('psalm',today,!!ang.psalm[today]);
     saveAng();
   }
   // Zum Auswendiglernen: erst alles, dann jedes zweite Wort, dann nur Anfänge, dann nichts
@@ -2793,7 +3319,7 @@ async function lesungOeffnen(){
   const grossPrayed=()=>((loadAng().gross||{})[today]===true);
   function grossMark(){
     loadAng(); ang.gross=ang.gross||{};
-    if(ang.gross[today]) delete ang.gross[today]; else ang.gross[today]=true;
+    if(ang.gross[today]) delete ang.gross[today]; else ang.gross[today]=true;prayerLog('gross',today,!!ang.gross[today]);
     saveAng();
   }
   function openGross(){
@@ -2914,7 +3440,7 @@ async function lesungOeffnen(){
   const krunicaPrayed=()=>((loadAng().kru||{})[today]===true);
   function markKrunica(){
     loadAng(); ang.kru=ang.kru||{};
-    if(ang.kru[today]) delete ang.kru[today]; else ang.kru[today]=true;
+    if(ang.kru[today]) delete ang.kru[today]; else ang.kru[today]=true;prayerLog('kru',today,!!ang.kru[today]);
     const cut=addDays(today,-40);
     Object.keys(ang.kru).forEach(k=>{ if(k<cut) delete ang.kru[k]; });
     saveAng(); renderHeute();
@@ -3696,13 +4222,14 @@ async function lesungOeffnen(){
 /* ===================== MEHR: Abgleich, Bote, Schutz, Schatzkammer, Sicherung ===================== */
 function renderMehr(){
   const root=$('#blick-mehr'); root.replaceChildren();
-  const kopf=el('div','kopf'); kopf.append(el('h1','','Mehr'),el('span','datum','Centrala · '+APP_VERSION)); root.append(kopf);
+  const kopf=el('div','kopf'); kopf.append(el('h1','','Einstellungen'),el('span','datum','Centrala · '+APP_VERSION)); root.append(kopf);
   const gruppe=(titel,zeilen)=>{ const g=el('div','liste mehr'); g.append(el('div','listkopf',titel)); zeilen.forEach(z=>g.append(z)); root.append(g); };
   const zeileM=(t,sub,fn,cls)=>{ const b=btn('',fn,'mz'+(cls?' '+cls:'')); b.append(el('span','t',t)); if(sub) b.append(el('span','s',sub)); return b; };
-  // Darstellung
+  gruppe('Planung',[zeileM('Gewohnheiten',habits().length+'/6',manage),zeileM('Softline','Ideen',()=>softPick(today)),zeileM('Ideenbox','',()=>openIdeen()),zeileM('Notizen','',()=>openNotizen()),zeileM('Eingang','',()=>{goDate(today);inbox()})]);
   const th=cfg.theme||'auto';
   gruppe('Darstellung',[zeileM('Ansicht',th==='auto'?'Automatisch':th==='dark'?'Dunkel':'Hell',()=>{ cfg.theme=th==='auto'?'light':th==='light'?'dark':'auto'; saveCfg(); themeAnwenden(); renderMehr(); }),
     zeileM('Fokus-Dauer',(cfg.fokusMin||25)+' Minuten',()=>{ cfg.fokusMin=cfg.fokusMin===25?50:cfg.fokusMin===50?90:25; saveCfg(); renderMehr(); })]);
+  gruppe('Tastatur',[zeileM('Kurzbefehle','Mac',()=>{const f=el('div','choose4');for(const txt of ['1 – 4   ·   Bereiche','N   ·   Neue Aufgabe','←  →   ·   Tag oder Woche wechseln','T   ·   Heute','C   ·   Command Center','M   ·   Notizen','I   ·   Ideen'])f.append(el('div','pick4',txt));blatt('Kurzbefehle',f)})]);
   // Abgleich
   const sy=[zeileM('Abgleich zwischen Geräten',syncOn()?('eingerichtet · '+(syncStatus||'bereit')):'aus',()=>syncEinrichten())];
   if(syncOn()){ sy.push(zeileM('Jetzt abgleichen','holt und sichert',async()=>{ const r=await syncPull(); await syncPush(true); toast('Abgleich: '+syncStatus); renderMehr(); })); sy.push(zeileM('Abgleich beenden','Token und Passwort von diesem Gerät entfernen',async()=>{ if(await askConfirm('Abgleich beenden?','Die Daten bleiben auf dem Gerät, nur der Zugang wird entfernt.','Beenden')){ syncCfg=null; localStorage.removeItem(K.sync); setSyncStatus(''); renderMehr(); } },'rot')); }
@@ -3753,7 +4280,7 @@ function sicherungExport(){
 }
 function sicherungImport(){
   const inp=document.createElement('input'); inp.type='file'; inp.accept='application/json,.json';
-  inp.addEventListener('change',async()=>{ const f=inp.files&&inp.files[0]; if(!f) return; try{ const j=JSON.parse(await f.text()); if(!j||!j.data) throw 0; if(!(await askConfirm('Sicherung einlesen?','Die Daten auf diesem Gerät werden durch die Sicherung ersetzt.','Einlesen'))) return; Object.keys(j.data).forEach(k=>{ if(k.startsWith('cz_')||k.startsWith('ht_')) localStorage.setItem(k,j.data[k]); }); ladeAlles(); cryptoRec=read(K.crypto,null); forgetKeys(); renderAlles(); toast('Sicherung eingelesen.'); }catch(e){ toast('Das ist keine Centrala-Sicherung.'); } });
+  inp.addEventListener('change',async()=>{ const f=inp.files&&inp.files[0]; if(!f) return; try{ const j=JSON.parse(await f.text()); if(!j||!j.data) throw 0; if(!(await askConfirm('Sicherung einlesen?','Die Daten auf diesem Gerät werden durch die Sicherung ersetzt.','Einlesen'))) return; Object.keys(j.data).forEach(k=>{ if(k.startsWith('cz_')||k.startsWith('ht_')) localStorage.setItem(k,j.data[k]); }); ladeAlles();ang=null;loadAng();cryptoRec=read(K.crypto,null);forgetKeys();offen.clear();themeAnwenden();renderAlles(); toast('Sicherung eingelesen.'); }catch(e){ toast('Das ist keine Centrala-Sicherung.'); } });
   inp.click();
 }
 async function allesLoeschen(){
@@ -3770,11 +4297,10 @@ function start(){
   if(migrationNoetig()){ try{ const b=migriere(); ladeAlles(); setTimeout(()=>toast('Übernommen: '+b.join(', ')),600); }catch(e){ console.error(e); toast('Übernahme der alten Daten fehlgeschlagen.'); } }
   if(!read(K.meta,null)) write(K.meta,{angelegt:new Date().toISOString()});
   themeAnwenden(); aufraeumen();
-  // Navigation
-  $$('.tabs button').forEach(b=>b.addEventListener('click',()=>zeige(b.dataset.blick)));
-  const form=$('#form'); form.addEventListener('submit',e=>{ e.preventDefault(); eingabeAbsenden(); }); $('#neu').addEventListener('input',eingabeLesen);
+  installFour();
+  $$('.tabs button[data-blick]').forEach(b=>b.addEventListener('click',()=>navFour(b.dataset.blick)));
+  const form=$('#form'); form.addEventListener('submit',e=>{ e.preventDefault(); eingabeAbsenden(); }); $('#neu').addEventListener('input',()=>{overrides=$('#neu').value.trim()?Object.fromEntries(['area','pool','start','day','prio','dur'].filter(k=>overrides[k]!=null).map(k=>[k,overrides[k]])):{};ignoriere=new Set();eingabeLesen()});$('#neu').addEventListener('keydown',e=>{if(e.key==='Escape'){resetEntry();e.target.blur()}});
   $('#fab').addEventListener('click',()=>{ const inp=$('#neu'); inp.focus(); });
-  document.addEventListener('keydown',e=>{ if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if(e.key==='q'||e.key==='n'){ e.preventDefault(); $('#neu').focus(); } if(e.key==='m'){ e.preventDefault(); openNotizen(); } if(e.key==='i'){ e.preventDefault(); openIdeen(); } if(e.key==='1') zeige('tag'); if(e.key==='2') zeige('woche'); if(e.key==='3') zeige('horizont'); if(e.key==='4') zeige('gebet'); });
   renderAlles();
   // Abgleich und Kalender im Hintergrund
   syncReady=true; if(syncOn()){ setSyncStatus('bereit'); syncPull().then(()=>{ if(syncOn()) syncPush(false); }); }
@@ -3786,7 +4312,7 @@ function start(){
   if('serviceWorker' in navigator&&location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').then(reg=>{ reg.addEventListener('updatefound',()=>{ const w=reg.installing; w&&w.addEventListener('statechange',()=>{ if(w.state==='installed'&&navigator.serviceWorker.controller) toast('Neue Version – einmal neu öffnen.'); }); }); }).catch(()=>{}); }
 }
 // Für Prüfungen von außen erreichbar
-window.Centrala={encWith,decWith,sammleSync,forgetKeys,get state(){return state;},get items(){return items;},parse:(t,o)=>Schnell.parse(t,o)};
+window.Centrala={encWith,decWith,sammleSync,forgetKeys,get state(){return state;},get items(){return items;},parse:(t,o)=>smart(t,o)};
 document.addEventListener('DOMContentLoaded',start);
 
 })();

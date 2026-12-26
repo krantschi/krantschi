@@ -1,5 +1,5 @@
-/* Centrala 5.11 */
-const CACHE = "centrala-v21";
+/* Centrala 5.12 */
+const CACHE = "centrala-v22";
 const SHELL=["index.html","habit-tracker.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);

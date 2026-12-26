@@ -1199,6 +1199,14 @@ button,a,summary{-webkit-tap-highlight-color:transparent}
 @keyframes reihe5{40%{transform:translateY(-4px)}}
 .stufe5 h3::before{content:"";display:inline-block;width:10px;height:10px;margin-right:9px;border-radius:50%;background:var(--st,var(--hair))}
 @media(prefers-reduced-motion:reduce){.tile::before,.ring5::after{animation:none!important}}
+
+/* Mehrere Todos aus einem Text */
+.teile5{width:100%;display:grid;gap:5px;padding:4px 4px 2px}.teile5>div{display:flex;gap:10px;align-items:baseline;min-width:0}.teile5 b{flex:1;min-width:0;font-weight:550;font-size:14.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.teile5 small{flex:none;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--wood);font-variant-numeric:tabular-nums}
+.mehr5b .ta{max-height:22dvh;overflow:auto}.mehr5b .batch5{max-height:none;overflow:visible;margin:10px 0}
+.mehr5b .batch5>.bz5{padding:8px 0 10px}.bo5,.bu5{display:flex;align-items:center;gap:8px}.bu5{flex-wrap:wrap}
+.bo5 input{flex:1;min-width:0;min-height:44px;padding:4px 0;border:0;border-radius:0;background:none;font:550 16.5px/1.3 var(--ui);color:var(--ink)}
+.bu5 select,.bu5 input{width:auto;min-height:40px;margin:0;padding:4px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 16px var(--ui);font-variant-numeric:tabular-nums}
+.bi5{font-size:13.5px;color:var(--ink-soft)}.bx5{flex:none;width:44px;height:44px;font-size:22px;color:var(--ink-soft)}.bv5{min-height:40px;margin-left:auto;font-size:14px;font-weight:550;color:var(--wood)}
 </style>
 </head>
 <body>
@@ -1211,7 +1219,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}
   <div id="angelus" hidden></div>
 </div>
 <div class="unten"><div class="in">
-  <form class="eingabe" id="form" autocomplete="off"><input id="neu" type="text" placeholder="Aufgabe hinzufügen …" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" aria-label="Neues Vorhaben"><button type="submit" aria-label="Hinzufügen">+</button></form>
+  <form class="eingabe" id="form" autocomplete="off"><input id="neu" type="text" placeholder="Ein Todo oder gleich mehrere …" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" aria-label="Neues Vorhaben"><button type="submit" aria-label="Hinzufügen">+</button></form>
   <div class="erkannt" id="erkannt" aria-live="polite"></div>
   <nav class="tabs" aria-label="Navigation"><div class="wordmark4">Centrala</div>
     <button type="button" data-blick="tag" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Heute</button>
@@ -1230,7 +1238,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}
 'use strict';
 /* ===== kern.js ===== */
 /* ===================== KERN: Werkzeuge, Speicher, Verschlüsselung, Dialoge ===================== */
-const APP_VERSION="5.12";
+const APP_VERSION="5.13";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -2066,7 +2074,7 @@ function smart(raw,opt={}){
  s=s.replace(/\b(h(?:eute)?|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) (?:um )?(\d\d?)\s*[-–] *(\d\d?):(\d\d)\b/gi,'$1 $2:00-$3:$4');
  const spoken5=/\b(?:halb|viertel) /i.test(s);
  let pm=false,am=false;
- take(/(?:^|\s)(nach der arbeit|vor dem schlafen|früh(?:s)?|frueh|(?:am )?vormittags?|(?:am )?nachmittags?|(?:am )?abends?|morgens|am morgen|mittags?|nachts?)(?=\s|$|[,!.])/i,(_,w)=>{
+ take(/(?:^|\s)(nach der arbeit|vor dem schlafen|früh(?:s)?|frueh|(?:am )?vormittags?|(?:am )?nachmittags?|(?:am )?abends?|morgens|am morgen|mittags|am mittag|mittag(?!\s+(?:mit|bei)(?:\s|$))|nachts?)(?=\s|$|[,!.])/i,(_,w)=>{
  slot=w.toLowerCase().replace(/^am /,'');pm=/abend|nachmittag|arbeit|schlafen/.test(slot);am=/morg|fr|vormitt/.test(slot)});
  take(/\b(?:von )?(\d{1,2})(?:[:.](\d\d))? *(?:uhr *)?bis *(\d{1,2})(?:[:.](\d\d))? *(?:uhr)?(?=\s|$|,)/i,(_,a,m,b,n)=>{
  if(+a>23||+b>23||+m>59||+n>59)return false;
@@ -2085,7 +2093,7 @@ function smart(raw,opt={}){
    if(b<=a)return m;at=a;dur=b-a;return ' '
  });
  if(!relative&&at==null)take(/(?:^|\s)(um )?(\d{1,2})(?::(\d\d))? *(uhr)?(?=\s|$|[!,])(?!\s*(?:bis|min|std|h|liter|kg|eier|kilo|bücher|seiten|pakete|äpfel|flaschen|stück|personen|leute|brötchen|km|ml|g|tage|wochen|mal|stunden?|€|euro)\b)/i,(m,um,h,mi,u,i,a)=>{
- if(/(?:von|alle|in|jeden|für|nummer|artikel|seite|rechnung|auftrag|nr\.?) $/i.test(a.slice(0,i+1))||/[-–]/.test(a[i+m.length]||''))return false;
+ if(/(?:von|alle|in|jeden|für|nummer|artikel|seiten?|kapitel|band|teil|folge|unit|übung|lektion|gleis|klasse|psalm|aufgabe|version|rechnung|auftrag|nr\.?) $/i.test(a.slice(0,i+1))||/[-–]/.test(a[i+m.length]||''))return false;
  if(!um&&!mi&&!u&&!kind&&!slot&&!/^(?:[01]?\d|2[0-3])$/.test(a.trim())&&!/^(?:\d{1,2})\s+(?:gym|sport|training|arzt|meeting|lauf\w*|messe|beten|joggen|kaffee|essen|anruf|termin)\b/i.test(a)&&!/(?:heute|morgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) $/i.test(a.slice(0,i+1)))return false;
  if(+h>23||+mi>59)return false;
  if(!um&&!mi&&!u&&/^\s*[\p{L}]+\s+(?:einkaufen|kaufen|holen|bestellen|besorgen|bezahlen|überweisen)\b/iu.test(a.slice(i+m.length)))return false;
@@ -2315,7 +2323,7 @@ function areaOf(x){return areas.includes(x.area)?x.area:'Allgemein'}
 function areaInput(text){
  const m=text.trim().match(/^(cpmap|haus\s*\+\s*familie)(?=\s+[^:])|(?:^|\s)[@#](haus(?:\s*\+\s*familie)?|familie|cpmap|allgemein)(?=\s|$|[,!])|^(haus\s*\+\s*familie|cpmap|allgemein|familie|haus)\s*:/i)
  if(!m){
-   const inline=text.match(/(?:^|\s)(cpmap|haus\s*\+\s*familie)(?:\s*:)?(?=\s|$)/i);
+   const inline=text.match(/(?:^|\s)(?:für\s+)?(cpmap|haus\s*\+\s*familie)(?:\s*:)?(?=\s|$)/i);
    if(inline&&!/["„“”]/.test(text)&&text.replace(inline[0],'').trim())return {text:text.replace(inline[0],' ').trim(),area:areas[inline[1].toLowerCase()==='cpmap'?1:0]};
    return {text}
  }
@@ -2662,6 +2670,7 @@ function interpret(raw){
  if(p.day===undefined)p.day=target||(p.slot||p.rep?base:null);
  if(p.start!=null&&p.day===null)p.day=overrides.pool||base;
  if(state.goal)p.goal=state.goal;
+ if(/^(?:(?:muss|will|möchte|sollte|soll|habe?|[a-zäöüß]+e) ich |ich [a-zäöüß]+e )\S/i.test(p.text)&&!/,| und /.test(p.text))p.text=S5.sauber(p.text);
  Object.assign(p,overrides);
  if(p.day)p.pool=undefined;
  if(p.start!=null&&p.day===null){p.day=p.pool||base;p.pool=undefined}
@@ -2673,6 +2682,14 @@ function eingabeLesen(){
  const p=interpret(raw);
  if(!raw.trim()&&state.quick===undefined)return p;
  if(istIdee(raw)){p.idee=ideeLesen(raw);E.append(el('span','chip','Ideenbox'));return p}
+ if(!state.einzeln){
+  const T=teile5(raw);
+  if(T.length>1){
+   const l=el('div','teile5');T.slice(0,4).forEach(x=>{const z=el('div');z.append(el('b','',x.todo.text),el('small','',wann5(x.todo)));l.append(z)});
+   if(T.length>4)l.append(el('small','','und '+(T.length-4)+' weitere'));
+   E.append(l);const b=btn('Als ein Todo',()=>{state.einzeln=true;eingabeLesen();$('#neu').focus()},'chip');E.append(b);return {...p,multi:T}
+  }
+ }
  function update(obj){Object.assign(overrides,obj);eingabeLesen()}
  function chip(t,fn,on){const b=btn(t,fn,'chip'+(on?' chosen':''));E.append(b)}
  function edit(k,type,v){
@@ -2706,9 +2723,10 @@ function eingabeLesen(){
  p.warn.filter(w=>!w.includes('vorbei')||p.start<nowMin()&&p.day===today).forEach(w=>E.append(el('span','warn',w)));
  return p
 }
-function resetEntry(){state.goal=null;state.quick=undefined;overrides={};ignoriere=new Set();$('#neu').value='';$('#erkannt').replaceChildren()}
+function resetEntry(){state.einzeln=false;state.goal=null;state.quick=undefined;overrides={};ignoriere=new Set();$('#neu').value='';$('#erkannt').replaceChildren()}
 function eingabeAbsenden(){
  const p=eingabeLesen();if(p.idee){if(p.idee.text){ideeNeu(p.idee.text,p.idee.art);resetEntry();toast('Ideenbox')}return}
+ if(p.multi){const raw=$('#neu').value;$('#neu').blur();return multi5(raw,true)}
  if(!p.text){$('#neu').focus();return toast('Aufgabe fehlt')}
  if(p.fest&&p.start==null)return toast('Uhrzeit fehlt');
  if(p.prio&&p.day&&tagesListe(p.day).filter(x=>x.prio).length>=3)return toast('Schon drei Prioritäten');
@@ -5706,35 +5724,286 @@ function quickMeta(){
  }),werkzeug(LISTE_ICON,'Einträge',()=>{if(!busy&&(sealed||save())){close();openNotizen()}}));
  f.append(kopf,ta,bild,error,act);const ov=blatt('',f,{cls:'writeBox5',guard:()=>!busy&&(sealed||save())});ta.focus()
 }
-function lines5(value){
- return value.split(/\r?\n/).map(x=>x.replace(/^\s*(?:[-*•–] |\d+[.)] |☐ |\[ \] )/,'').trim()).filter(Boolean).map(raw=>{
- const p=interpret(raw),item={text:p.text,day:p.day,area:p.area};
- for(const k of ['prio','fest','labels','slot','kind','dur','rep','goal','pool','start','deadline','bis'])if(p[k]||p[k]===0)item[k]=p[k];
- return item
- })
-}
-function multi5(content){
- const box=el('div'),ta=el('textarea','ta'),out=el('div','batch5'),act=el('div','akt'),bad=el('p','fehler');
- ta.style.overflow='auto';ta.rows=5;ta.value=content;ta.setAttribute('aria-label','Aufgaben, eine pro Zeile');
- let rows;
- const confirm=btn('Hinzufügen',()=>{
-   const all=[...items,...rows.map(neuesItem)];
-   try{localStorage.setItem(K.items,JSON.stringify({all}))}catch{return toast('Speicher voll')}
-   items=all;saveItems();if(rows.some(r=>r.area!==state.area))state.area=null;
-   ov.schliessen();resetEntry();renderAlles();toast(rows.length+' Aufgaben')
- },'btn primär');
- function paint(){
-   rows=lines5(ta.value);out.replaceChildren();let msg='';
-   for(const [i,p] of rows.entries()){
-     const li=el('div'),data=[p.day?fmtKurz(p.day):p.pool?'KW '+isoWoche(p.pool):'Offen',p.kind,p.start!=null?uhr(p.start):p.slot,p.dur?p.dur+' min':'',p.area,p.rep?Schnell.repText(p.rep):'',p.bis?'bis '+fmtKurz(p.bis):'',p.deadline?deadlineLabel(p.deadline):''].filter(Boolean);
-     li.append(el('b','',p.text||'–'),el('small','',data.join(' · ')));out.append(li);
-     if(!p.text||p.fest&&p.start==null||p.rep&&!p.day||p.bis&&p.bis<p.day)msg='Zeile '+(i+1)+' prüfen';
-     if(p.day&&p.prio&&tagesListe(p.day).filter(x=>x.prio).length+rows.filter(x=>x.day===p.day&&x.prio).length>3)msg='Maximal drei Prioritäten pro Tag'
+/* ===== saetze.js: mehrere Todos aus ein paar Sätzen, nur mit festen Regeln auf dem Gerät ===== */
+const S5=(()=>{
+ const WD='(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)',MO='(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|jan\\.?|feb\\.?|apr\\.?|jun\\.?|jul\\.?|aug\\.?|sept?\\.?|okt\\.?|nov\\.?|dez\\.?)';
+ const ZW='(?:eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)',NZ='(?:\\d+|einer?|einem|zwei|drei|vier|fünf|sechs|sieben|acht|zehn|vierzehn)',UND='\\s*(?:,\\s*und|,|und|&|\\+|/)\\s*';
+ const TAG=`(?:(?:am\\s+)?(?:nächsten|darauffolgenden)\\s+(?:tag|morgen)(?!\\p{L})|am\\s+tag\\s+(?:danach|darauf)|tags\\s+darauf|einen\\s+tag\\s+später|heute|(?<!guten\\s)(?<!den\\s)übermorgen|(?<!guten\\s)(?<!den\\s)morgen|(?:in\\s+der\\s+)?(?:nächste[rn]?|kommende[rn]?|diese[rn]?)\\s+woche(?:\\s+(?:am\\s+)?${WD})?|(?:am\\s+)?(?:dieses\\s+|kommendes\\s+)?wochenende|(?:(?:am\\s+)?(?:nächsten|kommenden|diesen)\\s+|am\\s+)?${WD}(?:\\s+den\\s+\\d{1,2}\\.\\s*\\d{1,2}\\.)?|(?:am\\s+)?\\d{1,2}\\.\\s?\\d{1,2}\\.(?:\\d{4}|\\d{2}(?!\\d|\\s*uhr))?|(?:am\\s+)?\\d{1,2}\\.\\s*${MO}(?!\\p{L})(?:\\s+\\d{4})?|am\\s+\\d{1,2}\\.|in\\s+${NZ}\\s+(?:tag(?:en)?|wochen?|monat(?:en)?)|irgendwann|ohne\\s+(?:tag|datum))`;
+ const T=`(?:\\d{1,2}:\\d\\d(?:\\s*uhr)?|\\d{1,2}\\.\\d\\d\\s*uhr|\\d{1,2}(?:\\s*uhr)?(?![\\d.:]*\\d)|${ZW}(?:\\s+uhr)?)`;
+ const UHR=`(?:(?:von\\s+)?\\d{1,2}(?:[:.]\\d\\d)?(?:\\s*uhr)?\\s*(?:bis|[-–])\\s*\\d{1,2}(?:[:.]\\d\\d)?\\s*uhr|von\\s+${T}\\s*(?:bis|[-–])\\s*${T}|\\d{1,2}:\\d\\d\\s*(?:bis|[-–])\\s*\\d{1,2}:\\d\\d|(?:(?:um|gegen|ab)\\s+)?(?:kurz\\s+(?:vor|nach)\\s+)?(?:halb|(?:viertel|fünf|zehn|zwanzig)\\s+(?:vor|nach))\\s+(?:\\d{1,2}|${ZW})(?:\\s*uhr)?|(?:um|gegen|ab)\\s+${T}(?!\\s*(?:€|euro|kg|prozent|personen|leute|stück))|\\d{1,2}:\\d\\d(?:\\s*uhr)?|\\d{1,2}\\.\\d\\d\\s*uhr|(?:\\d{1,2}|${ZW})\\s*uhr|in\\s+${NZ}(?:\\s+halben)?\\s*(?:min(?:uten)?|std|h|stunden?))`;
+ const SLOT='(?:morgens|vormittags|mittags|nachmittags|abends|nachts|früh(?!\\s*(?:stück|aufstehen))|am\\s+(?:frühen\\s+|späten\\s+)?(?:morgen|vormittag|mittag|nachmittag|abend)|in\\s+der\\s+nacht|nach\\s+der\\s+arbeit|vor\\s+dem\\s+schlafen)';
+ const REP=`(?:immer\\s+)?(?:jede[nrs]?\\s+(?:(?:zweiten|letzten|ersten|2\\.)\\s+)?(?:${WD}(?:${UND}(?:jeden\\s+)?${WD}(?!\\p{L}))*|tag|woche|monat|jahr|werktag|\\d{1,2}\\.)|alle\\s+${NZ}\\s+(?:tage|wochen|monate)(?:\\s+(?:am\\s+)?${WD})?|täglich|werktags|wochentags|wöchentlich|monatlich|jährlich|${WD}s(?:\\s+und\\s+${WD}s)*)`;
+ const FRIST=`(?:bis|frist|deadline|fällig)\\s*:?\\s*(?:(?:zum|spätestens|am|um)\\s+)*(?:${TAG}|${UHR}|${T})`;
+ const SPANNE=`(?:von\\s+)?${WD}\\s+bis\\s+${WD}`;
+ const MARKE=new RegExp(`(?<![\\p{L}\\d@#.:])(?:(?<r>${REP})|(?<w>${SPANNE})|(?<f>${FRIST})|(?<c0>${UHR})|(?<s>${SLOT})|(?<d>${TAG})|(?<c>${UHR}))(?![\\p{L}\\d])`,'giu');
+ const NEBEN=/^(?:ob|dass|weil|wenn|falls|damit|wie|was|wann|wo|warum|wer|welche[rsnm]?|der|die|das|den|dem|bevor|nachdam|nachdem|sobald|bis|für|mit|ohne|inkl\.?|inklusive|also|z\. ?b\.|zum beispiel|aber|oder|bzw\.?|nicht|sonst|um(?=\s+\p{Ll}))(?!\p{L})/iu;
+ const KEINVERB=new Set('morgen übermorgen gegen wegen neben oben unten außen innen zwischen einen keinen meinen deinen seinen ihren unseren allen diesen jeden sieben den denen neuen alten kleinen großen ersten letzten nächsten beiden vielen paar zusammen'.split(' '));
+ const ALLEIN=new Set('einkaufen kochen putzen aufräumen lernen lesen schlafen duschen trainieren beten laufen joggen staubsaugen saugen waschen bügeln packen tanken schreiben backen essen frühstücken schwimmen spazieren arbeiten telefonieren wischen meditieren dehnen musizieren planen rasieren'.split(' '));
+ const FUELL='(?:zuerst|zunächst|als erstes|erst(?:mal| mal| einmal)?|und|dann|danach|auch|noch|außerdem|zusätzlich|zudem|ebenso|bitte|so|ok(?:ay)?|unbedingt|mal|nur|gleich|ja|äh|ähm|jeweils)';
+ function marken(t){
+  const o=[];let m;MARKE.lastIndex=0;
+  while((m=MARKE.exec(t))){
+   const g=m.groups,k=g.r?'r':g.w?'w':g.f?'f':g.c0||g.c?'c':g.s?'s':'d';
+   o.push({k,a:m.index,b:m.index+m[0].length,t:m[0]});
+   if(k==='d'){const n=/^\s+(\d{1,2})(?=\s+\p{L}|\s*$|\s*[,;])(?!\s*(?:uhr|min|std|h|stunden?|liter|kg|eier|kilo|bücher|seiten|pakete|äpfel|flaschen|stück|personen|leute|brötchen|km|ml|g|tage|wochen|mal|euro|kapitel)(?!\p{L}))/iu.exec(t.slice(MARKE.lastIndex));if(n&&+n[1]<24){const a=MARKE.lastIndex+n[0].length-n[1].length;o.push({k:'c',a,b:a+n[1].length,t:n[1]});MARKE.lastIndex=a+n[1].length}}
+  }
+  return o
+ }
+ const rest=t=>{let r='',i=0;for(const m of marken(t)){r+=t.slice(i,m.a)+' ';i=m.b}return (r+t.slice(i)).replace(/(?<!\p{L})(?:für\s+)?(?:\d+(?:[.,]\d+)?|eine?|zwei|drei|(?:eine\s+)?halbe)\s*(?:min(?:uten)?|std|h|stunden?)(?!\p{L})/giu,' ').replace(/(^|\s)@[\p{L}\d_-]+/gu,' ').replace(/[!.,;:?]+(?=\s|$)/g,' ').replace(/\s+/g,' ').trim()};
+ const kern=t=>rest(t).replace(new RegExp(`(?<!\\p{L})(?:${FUELL}|am|um|von|wichtig|prio|termin|allgemein|direkt)(?!\\p{L})`,'giu'),' ').replace(/[^\p{L}\d]/gu,'').length>1;
+ const satzende=t=>rest(t).replace(/(?:\s+(?:auch|noch|mal|bitte|gehen|lassen))+$/iu,m=>/gehen|lassen/i.test(m)?m:'');
+ function verb(t){const r=satzende(t),w=(r.match(/[\p{L}]+$/u)||[''])[0],k=w.toLowerCase();if(KEINVERB.has(k))return 0;const allein=ALLEIN.has(k);if(!allein&&!(w===k&&/^[a-zäöüß]{1,}(?:en|ern|eln|tun|sein)$/.test(w)))return 0;return r.trim().split(' ').length>1||allein||marken(t).length?1:0}
+ const haengt=t=>/(?:^|\s)(?:der|die|das|den|dem|des|ein|eine|einen|einem|einer|er|sie|es|wir|man|für|mit|von|vom|zum|zur|im|in|ins|bei|beim|nach|vor|über|wegen|zwischen|und|oder|ob|dass|bis|statt|ohne|als|wie|seit|aus|auf|an)$/i.test(rest(t));
+ const BEFEHL=/^(?:bitte\s+)?(?:ruf|kauf|hol|mach|schreib|putz|bring|schick|lies|räum|geh|bestell|buch|zahl|bezahl|frag|wasch)e?\s+\p{Lu}/u;
+ const befehl=t=>{t=t.trim();return BEFEHL.test((t[0]||'').toLowerCase()+t.slice(1))};
+ // „den Keller aufräumen“ ist ein eigenes Todo, „die ich lese“ nicht
+ const neben=t=>{t=t.trim().replace(/^und\s+/i,'');return NEBEN.test(t)&&!(/^(?:der|die|das|den|dem)\s+\p{Lu}/u.test(t)&&verb(t))};
+ const vorn=t=>{const m=marken(t)[0];return !!m&&!t.slice(0,m.a).replace(new RegExp(`(?<!\\p{L})${FUELL}(?!\\p{L})`,'giu'),'').trim()};
+ const hinten=t=>{const m=marken(t).at(-1);return !!m&&m.k!=='f'&&!/[\p{L}\d]/u.test(t.slice(m.b))};
+ const art=k=>k==='s'?'c':k==='f'||k==='r'||k==='w'?'d':k;
+ const gemeinsam=(a,b)=>{const x=new Set(marken(a).map(m=>art(m.k)));return marken(b).some(m=>x.has(art(m.k)))};
+ // Trenner außerhalb von Zeitangaben und Bereichsnamen suchen
+ function stuecke(t,re){
+  const zu=marken(t).map(m=>[m.a,m.b]);for(const m of t.matchAll(/haus\s*\+\s*familie|§§\d+§§|\([^)]*\)/gi))zu.push([m.index,m.index+m[0].length]);
+  const o=[];let i=0;for(const m of t.matchAll(re)){const a=m.index,b=a+m[0].length;if(zu.some(([x,y])=>a>=x&&a<y&&b<=y)||a===0)continue;o.push({t:t.slice(i,a),sep:m[0]});i=b}
+  o.push({t:t.slice(i),sep:''});return o
+ }
+ function fuege(teile,ja){const o=[];let cur=teile[0].t,sep=teile[0].sep;for(let i=1;i<teile.length;i++){const n=teile[i].t;if(ja(cur,n,sep)){o.push(cur);cur=n}else cur+=sep+n;sep=teile[i].sep}o.push(cur);return o}
+ // Zeitangaben ohne Satzzeichen: „9 Uhr Zahnarzt 11 Uhr Friseur“
+ function ohneZeichen(t){
+  const M=marken(t).filter(m=>m.k!=='f'&&m.k!=='w');if(M.length<2||/,\s*(?:ob|dass|weil|wenn|falls|damit|bevor|nachdem|sobald|wann|wie|was|wo)\s/i.test(t)||/^\s*(?:wenn|falls|sobald)\s/i.test(t))return [t];
+  for(const k of ['d','c']){
+   const P=[];for(const m of M.filter(m=>art(m.k)===k)){const v=P.at(-1);if(v&&/^\s*(?:,|und|oder|&|\+|,\s*und|bis|[-–])?\s*$/i.test(t.slice(v.b,m.a)))v.b=m.b;else P.push({a:m.a,b:m.b})}
+   if(P.length<2)continue;
+   const anf=i=>{let a=P[i].a;for(const m of [...M].reverse())if(m.b<=a&&!t.slice(m.b,a).trim()&&k==='c'&&art(m.k)==='d')a=m.a;return a};
+   const end=i=>{let b=P[i].b;for(const m of M)if(m.a>=b&&!t.slice(b,m.a).replace(',','').trim()&&art(m.k)!==k)b=m.b;return b};
+   const schneid=c=>[0,...c].map((x,i,a)=>t.slice(x,a[i+1]??t.length));
+   const vor=schneid(P.slice(1).map((_,i)=>anf(i+1))),nach=schneid(P.slice(0,-1).map((_,i)=>end(i)));
+   const wahl=!kern(t.slice(0,anf(0)))?[vor,nach]:!kern(t.slice(end(P.length-1)))?[nach,vor]:[vor];
+   const gut=wahl.find(x=>x.every(kern)&&!x.slice(0,-1).some(haengt)&&(/^\p{L}+(?:en|ern|eln)$/u.test(rest(x[0]))||verb(x[0])||!x.some(y=>/^[a-zäöüß]+(?:en|ern|eln)$/.test(rest(y))&&!ALLEIN.has(rest(y)))));if(gut)return gut.flatMap(ohneZeichen)
+  }
+  return [t]
+ }
+ // „Montag und Mittwoch Sport“: ein Todo je Zeitangabe
+ function aufzaehlung(t){
+  const M=marken(t),L=[];for(const m of M){if(m.k==='f'||m.k==='w'||m.k==='r')continue;const v=L.at(-1),z=v?t.slice(v.b,m.a):'';if(v&&/^\s*$/.test(z)&&(!v.k.includes(art(m.k))||art(m.k)==='c')||v&&/^\s*,\s*$/.test(z)&&!v.k.includes(art(m.k))){v.b=m.b;v.k+=art(m.k)}else L.push({a:m.a,b:m.b,k:art(m.k)})}
+  for(let i=0;i<L.length-1;i++){
+   let j=i;while(L[j+1]&&/^\s*(?:,\s*und|,|und|sowie|&|\+)?\s*$/i.test(t.slice(L[j].b,L[j+1].a))&&[...L[j+1].k].some(k=>L[i].k.includes(k)))j++;
+   if(j===i||/zwischen\s*$/i.test(t.slice(0,L[i].a)))continue;
+   const g=L.slice(i,j+1),letzt=g.at(-1),uhrz=!g.slice(0,-1).some(x=>x.k.includes('c'))&&letzt.k.includes('c')?M.filter(m=>m.a>=letzt.a&&m.b<=letzt.b&&art(m.k)==='c').map(m=>m.t).join(' '):'';
+   const tagv=g[0].k.includes('d')&&!g.slice(1).some(x=>x.k.includes('d'))?M.filter(m=>m.a>=g[0].a&&m.b<=g[0].b&&art(m.k)==='d').map(m=>m.t).join(' '):'';
+   return g.map((x,n)=>t.slice(0,g[0].a)+(n&&tagv?tagv+' ':'')+t.slice(x.a,x.b)+(uhrz&&x!==letzt?' '+uhrz:'')+t.slice(letzt.b))
+  }
+  return [t]
+ }
+ const klein=t=>t.replace(/(?<!\p{L})(?:kannst|könntest)\s+du(?:\s+(?:mir|bitte|mal))*(?!\p{L})/giu,' ').replace(/(?<!\p{L})(?:muss|will|möchte|sollte|soll|werde|kann|darf|habe?|hätte)\s+ich(?:\s+(?:dann|noch|auch|unbedingt|mal|nur))*(?!\p{L})/giu,' ').replace(/(?<!\p{L})(?:müssen|wollen|sollten|haben)\s+wir(?:\s+(?:dann|noch|auch))*(?!\p{L})/giu,' ').replace(/(^|[.,;!?]\s*|(?:und|dann)\s+)(?:ich|wir)\s+(?:muss|müssen|will|wollen|möchte|möchten|sollte|sollten|soll|werde|habe?|haben)(?:\s+(?:dann|noch|auch|unbedingt|mal))*(?!\p{L})/giu,'$1').replace(/(?<!\p{L})(?:nicht\s+vergessen|vergiss\s+nicht|denk(?:e)?\s+(?:dran|daran))(?!\p{L})[,:]?(\s+(?=\p{L}))?/giu,(m,a)=>a?' außerdem ':' ');
+ function vorbereiten(raw){
+  let t=normal5(raw.replace(/\u00a0/g,' ').replace(/,(?=\s|$)/g,' §k')).replace(/\s*§k/g,',');
+  return t.replace(/(?<!\p{L})(heute|morgen|übermorgen)\s+morgen(?!\p{L})/giu,'$1 morgens').replace(new RegExp(`(?<!\\p{L})(${WD}|heute|morgen|übermorgen)\\s*(vormittag|nachmittag|abend|mittag|nacht)s?(?!\\p{L})`,'giu'),'$1 $2s').replace(new RegExp(`(?<!\\p{L})(${WD})\\s*(?:morgen|früh)(?!\\p{L})`,'giu'),'$1 früh')
+  .replace(/((?:,|und)\s*)(Vormittag|Nachmittag|Mittag|Abend)(?=\s+\p{Lu})/gu,(m,a,b,i,x)=>new RegExp(SLOT,'i').test(x.slice(0,i))?a+b.toLowerCase()+'s':m)
+  .replace(/(?<!\p{L})(mo|di|mi|do|fr|sa)\.?(?=\s|$|,)/giu,(m,k)=>WDN[['','mo','di','mi','do','fr','sa'].indexOf(k.toLowerCase())])
+  .replace(/(?<!\p{L})(\d{1,2})\s*uhr\s*(\d\d)(?!\d|\s*(?:min|std))/giu,'$1:$2')
+ }
+ const GEFAHR=/(?:^|[\s(])(?:dr|nr|st|str|ca|bzw|usw|inkl|tel|hr|frau|prof|ggf|evtl|etc|min|std|max|kap|bd|abs|art|vgl|jan|feb|mrz|apr|jun|jul|aug|sept?|okt|nov|dez|z|b|d|h|u|a|s|i|o|v|n|ii|iii|iv|vi{1,3}|ix|x|xi{1,3}|xiv|xvi?|xxiii|chr|hl|sr|jr|ing|dipl)$/i;
+ function saetze(t){
+  const o=[];let i=0;
+  for(const m of t.matchAll(/([.!?]+|;)(?=\s|$)|\s+[•·|]\s+|(?:^|\s)•\s*/g)){
+   const l=t.slice(i,m.index),r=t.slice(m.index+m[0].length),z=m[0].trim();
+   if(z[0]==='!'&&/(?:^|\s)$/.test(l))continue;
+   if(z==='.'){
+    if(GEFAHR.test(l))continue;
+    if(/\d$/.test(l)&&!/(?:\d{4}|\d:\d\d|\d\.\d{1,2}\.\d+)$/.test(l)){
+     if(/\bam\s+\d{1,2}$|\d\.\s?\d{1,2}$|jede[nr]\s+\d+$/i.test(l)||!(/(?:um|gegen|ab|bis|heute|morgen|tag)\s+\d{1,2}$/i.test(l)||new RegExp(`^\\s*(?:${WD}|heute|morgen|übermorgen|dann|danach|um\\s|am\\s)`,'i').test(r)))continue;
+     if(new RegExp(`^\\s*${MO}(?!\\p{L})`,'iu').test(r))continue
+    }
    }
+   o.push(l+(/!/.test(z)?'':'')) ;i=m.index+m[0].length
+  }
+  o.push(t.slice(i));return o.map(x=>x.trim()).filter(Boolean)
+ }
+ function nummern(t){
+  if(/^\s*(?:erstens|zum einen)(?!\p{L})/iu.test(t))return t.split(/[\s,;.]*(?:^|\s|,)(?:und\s+)?(?:erstens|zweitens|drittens|viertens|fünftens|sechstens|zum einen|zum anderen)[\s,:]+/iu).filter(x=>x.trim());
+  const N=[...t.matchAll(/(?:^|\s)(\d{1,2})[.)]\s+/g)].filter(m=>!new RegExp(`^${MO}(?!\\p{L})`,'iu').test(t.slice(m.index+m[0].length)));
+  if(N.length<2||N[0].index>0||!N.every((m,i)=>+m[1]===i+1))return [t];
+  return N.map((m,i)=>t.slice(m.index+m[0].length,N[i+1]?.index).replace(/[\s,;.]+$/,''))
+ }
+ const FOLGE=/(?:[\s,]+|^)(?:und\s+)?(?:(?<off>(?:\d+|eine?|zwei|drei|vier|(?:eine\s+)?halbe)\s*(?:stunden?|std|h|minuten?|min)\s+(?:später|danach))|(?:(?:direkt|gleich|kurz)\s+)?(?<n>danach|anschließend|im anschluss|hinterher|nachher|daraufhin|darauf|als nächstes|zum schluss|zuletzt|schließlich|dann)|(?:(?:direkt|kurz)\s+)?(?<v>davor|vorher|zuvor)|(?<x>außerdem|zusätzlich|zudem|des weiteren|ebenso|ferner))(?:\s+(?:noch|auch|mal|erst|muss ich))*(?!\p{L})[,:]?\s*/giu;
+ const MIN=x=>{const z=/halbe/i.test(x)?.5:({ein:1,eine:1,zwei:2,drei:3,vier:4}[(x.match(/^\p{L}+/u)||[''])[0].toLowerCase()]||parseFloat(x)||1);return Math.round(z*(/min/i.test(x)?1:60))};
+ function folge(t){
+  const o=[];let i=0,rel=null;
+  for(const m of t.matchAll(FOLGE)){
+   if(m.index<i)continue;
+   let l=t.slice(i,m.index);const r=t.slice(m.index+m[0].length),g=m.groups,neu=g.off?{plus:MIN(g.off)}:g.n?{n:1}:g.v?{v:1}:null;
+   if(marken(t).some(x=>x.a<=m.index+1&&x.b>=m.index+m[0].trimEnd().length&&x.b-x.a>m[0].trim().length))continue;
+   if(!kern(l)){if(!kern(r))continue;rel=neu||rel;t=t.slice(0,i)+l+' '.repeat(m[0].length)+r;continue}
+   if(!kern(r)&&!(r.trim()))continue;
+   if(/(?<!\p{L})(?:(?:wenn|falls|sobald)(?!\p{L})[^.]*|bis\s*)$/iu.test(l)&&/dann\s*$/i.test(m[0])&&!marken(l).some(x=>x.k==='f'))continue;
+   // „…, um 15 Uhr dann Papa anrufen“: die Zeit gehört nach vorn
+   const M=marken(l);let a=l.length;for(const x of [...M].reverse())if(!l.slice(x.b,a).trim())a=x.a;
+   if(a<l.length&&/(?:,|(?<!\p{L})und)\s*$/iu.test(l.slice(0,a))&&kern(l.slice(0,a))){t=t.slice(0,m.index)+' '.repeat(m[0].length)+r;continue}
+   if(!kern(r))continue;
+   o.push({t:l,rel});rel=neu;i=m.index+m[0].length
+  }
+  o.push({t:t.slice(i),rel});return o
+ }
+ function einSatz(t){
+  let kopf=false;
+  t=t.replace(new RegExp(`^\\s*(?:(?:meine\\s+|die\\s+)?(?:to-?\\s?dos?|aufgaben|plan|termine|liste)(?:\\s+(?:für|am))?\\s*)?([^:]{0,60}?)(?:\\s+steht\\s+an)?\\s*:(?=\\s)`,'iu'),(m,a)=>{const h=a.replace(/^\s*für\s+/i,'');if(kern(h)||/§§/.test(h))return m;kopf=true;return h+' '});
+  const ab=kopf?marken(t).filter((m,i,A)=>i===0||!t.slice(A[i-1].b,m.a).trim()).at(-1)?.b||0:0;
+  const aus=[];
+  const F=folge(t).flatMap((f,i,A)=>{
+   if(!i||!marken(A[0].t).some(m=>m.k==='d'))return [f];
+   const m=marken(f.t).find(m=>m.k==='d'),l=m&&f.t.slice(0,m.a);
+   return m&&kern(l)&&!marken(l).length&&(verb(l)||ALLEIN.has(rest(l).toLowerCase()))&&/^\s*\p{Lu}/u.test(f.t.slice(m.b))?[{t:l,rel:f.rel},{t:f.t.slice(m.a),rel:null}]:[f]
+  });
+  for(const f of F){
+   const K=stuecke(f.t,/\s*,\s*|\s+[-–—]\s+/g).map(x=>({...x}));
+   let liste=false;
+   const komma=fuege(K,(l,r,sep)=>{
+    if(!kern(l)||!kern(r)||haengt(l)&&!/(?:^|\s)(?:ich\s+[a-zäöüß]+e|[a-zäöüß]+e\s+ich)(?=\s)/i.test(l)&&!befehl(l))return false;
+    if(vorn(r)||befehl(l)&&befehl(r))return liste=true;
+    if(neben(r))return false;
+    if(kopf)return liste=true;
+    if(gemeinsam(l,r))return liste=true;
+    if(/:\s/.test(l))return false;
+    const lv=verb(l)||hinten(l);
+    if(lv&&verb(r.replace(/^und\s+/i,''))){return liste=true}
+    if(verb(r)&&ALLEIN.has(rest(r).toLowerCase())&&marken(l).some(m=>m.k==='c'))return liste=true;
+    return false
+   });
+   const teile=komma.flatMap((x,ix)=>fuege(stuecke(x,/\s+(?:und|sowie|&|\+)\s+/gi),(l,r)=>{
+    if(!kern(l)||!kern(r)||haengt(l)&&!/(?:^|\s)(?:ich\s+[a-zäöüß]+e|[a-zäöüß]+e\s+ich)(?=\s)/i.test(l)&&!befehl(l))return false;
+    if(vorn(r)||befehl(l)&&befehl(r))return true;
+    if(neben(r))return false;
+    if(gemeinsam(l,r))return true;
+    return (liste||kopf)&&ix===komma.length-1&&(verb(l)&&verb(r)&&(rest(r).includes(' ')||!rest(l).includes(' '))||kopf&&liste&&!verb(r))
+   })).flatMap(ohneZeichen).flatMap(aufzaehlung);
+   teile.forEach((x,i)=>aus.push({t:x,rel:i?null:f.rel}))
+  }
+  return aus
+ }
+ const PART='an|ein|ab|auf|aus|mit|weg|vor|zu|nach|um|durch|hin|zurück|los|fertig|raus|rein|vorbei|her|hoch';
+ // „rufe ich Papa an“ → „Papa anrufen“
+ function dreh(s){
+  const m=s.match(new RegExp(`^(?:ich\\s+([a-zäöüß]+e)|([a-zäöüß]+e)\\s+ich)(?:\\s+(.+?))?(?:\\s+(${PART}))?$`,'iu'));if(!m)return s;
+  const v=(m[1]||m[2]).toLowerCase();if(/^(?:heiße|wäre|würde|hätte|habe)$/.test(v))return s;
+  const inf=(m[4]||'').toLowerCase()+(/[^aeiouäöüylrh]le$/.test(v)?v.slice(0,-2)+'eln':/ere$/.test(v)&&!/iere$/.test(v)?v.slice(0,-1).slice(0,-1)+'rn':v+'n');
+  return ((m[3]||'')+' '+inf).trim()
+ }
+ function sauber(s){
+  let t=s.replace(/^[\s,.;:–—-]+|[\s,.;:–—-]+$/g,'');
+  for(let i=0;i<4;i++)t=t.replace(new RegExp(`^${FUELL}(?!\\p{L})[\\s,]*(?=\\S)`,'iu'),'').replace(/^(?:muss|will|möchte|sollte|soll|werde|habe?)\s+ich\s+(?=\S)/i,'').replace(/^ich\s+(?:muss|will|möchte|sollte|soll|werde|habe?)\s+(?=\S)/i,'');
+  t=t.replace(/^(?:ist|sind|kommt noch)\s+(?=\S)/i,'').replace(/^steht\s+(.+?)(?:\s+an)?$/i,'$1').replace(/\s+(?:auch noch|noch|auch|und|dann)$/i,'').replace(/\s+/g,' ').trim();
+  t=t.replace(/^(?:einen?|ein)\s+(?=\p{Lu})/iu,'');if(verb(t))t=t.replace(/^(?:den|die|das)\s+(?=\p{Lu})/iu,'');
+  t=dreh(ichText&&/^(?:treffe|gehe|fahre|rufe|kaufe|hole|mache|schreibe|lese|bringe|koche|putze|besuche|bezahle|lerne|arbeite|bereite|räume|schicke|spiele|esse|trinke|telefoniere|trainiere|plane|nehme|gebe)\s(?!ich\s)/.test(t)?'ich '+t:t);return t?t[0].toUpperCase()+t.slice(1):s
+ }
+ const BER=/^\s*(cpmap|haus\s*\+\s*familie|haus|familie|allgemein)\s*:\s*/i;
+ let ichText=false;
+ function zerlege(raw){
+  ichText=/(?:^|\s)ich(?=\s)/i.test(raw);
+  const q=[];let t=raw.trim().replace(/["„“»]([^"“”«]+)["“”«]/g,m=>'§§'+(q.push(m)-1)+'§§');
+  t=klein(vorbereiten(t)).replace(/\s+/g,' ').trim();
+  const roh=nummern(t).flatMap(saetze),aus=[];let vor='';
+  for(let s of roh){
+   let b='';s=s.replace(BER,(m,a)=>{b=a+': ';return ''});
+   if(!kern(s)){vor+=(vor?' ':'')+s;continue}
+   const e=einSatz((vor?vor+' ':'')+s);vor='';
+   e.forEach(x=>aus.push({...x,t:b+x.t.trim()}))
+  }
+  if(vor){if(aus.length)aus.at(-1).t+=' '+vor;else aus.push({t:vor,rel:null})}
+  return aus.filter(x=>x.t.trim()).map(x=>({...x,t:x.t.replace(/§§(\d+)§§/g,(_,i)=>q[i]).replace(/\s+/g,' ').trim()}))
+ }
+ return {zerlege,marken,kern,sauber,WD}
+})();
+const FELDER5=['prio','fest','labels','slot','kind','dur','rep','goal','pool','start','deadline','bis'];
+function alsTodo5(p){const o={text:p.text,day:p.day,area:p.area};for(const k of FELDER5)if(p[k]||p[k]===0)o[k]=p[k];return o}
+// Ein Satzteil → Todo. merk: letzter Tag, letzte Woche, letztes Todo
+function teilLesen5(x,merk){
+ let t=x.t;const M=S5.marken(t),tag=M.find(m=>m.k==='d'),ds=t=>{const d=vonYmd(t);return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear()};
+ const alt=[state.quick,overrides,state.goal],ziel=zielTag5();let eigen=!!tag||M.some(m=>'rw'.includes(m.k)),offenGesagt=!!tag&&/irgendwann|ohne/i.test(tag.t),basis=null;
+ if(tag&&/tag\s+(?:danach|darauf|später)|tags darauf|(?:nächsten|darauffolgenden)\s+(?:tag|morgen)/i.test(tag.t)&&!/woche/i.test(tag.t)){t=t.slice(0,tag.a)+ds(addDays(merk.day||today,1))+(/morgen$/i.test(tag.t)?' früh':'')+t.slice(tag.b)}
+ else if(tag&&merk.woche&&new RegExp('^(?:am\\s+)?'+S5.WD+'$','i').test(tag.t.trim())){const i=WDN.map(w=>w.toLowerCase()).indexOf(tag.t.trim().replace(/^am\s+/i,'').toLowerCase());if(i>0)t=t.slice(0,tag.a)+ds(addDays(merk.woche,i-1))+t.slice(tag.b)}
+ const nurFrist=!eigen&&M.some(m=>m.k==='f')&&!M.some(m=>m.k==='c');
+ let p;
+ try{
+  overrides=alt[1].area?{area:alt[1].area}:{};
+  state.quick=eigen||nurFrist?null:merk.day!==undefined?merk.day:ziel;
+  p=interpret(t);
+  if(!eigen&&!nurFrist&&merk.pool&&!p.start&&!p.day)p.pool=merk.pool;
+ }finally{[state.quick,overrides,state.goal]=alt}
+ if(offenGesagt){p.day=p.start!=null?p.day:null;p.pool=null}
+ if(tag&&p.day===today&&merk.day>today&&new RegExp(S5.WD,'i').test(tag.t))p.day=addDays(today,7);
+ p.text=S5.sauber(p.text);const o=alsTodo5(p),v=merk.letzt;
+ if(x.rel&&v){
+  if(x.rel.plus&&v.start!=null&&o.start==null){const z=v.start+x.rel.plus;o.day=z>1439&&v.day?addDays(v.day,1):v.day;o.start=z%1440;delete o.slot;delete o.pool}
+  else if(o.start==null&&!o.slot&&(x.rel.n||x.rel.v||x.rel.plus)&&(!eigen||o.day===v.day)){const k=v.text.length>24?v.text.slice(0,23).trim()+'…':v.text;o.slot=(x.rel.v?'vor ':'nach ')+'„'+k+'“'}
+ }
+ if(/(?:nächste|kommende)[rn]?\s+woche/i.test(tag?.t||'')){merk.woche=addDays(wochenStart(today),7)}else if(tag&&!new RegExp(S5.WD,'i').test(tag.t))merk.woche=null;
+ if(!o.rep&&!nurFrist){merk.day=o.day||null;merk.pool=o.day?null:o.pool||null}
+ merk.letzt=o;return o
+}
+function teile5(raw){
+ const mz=/\n\s*\S/.test(raw.trim()),zeilen=raw.split(/\r?\n/).map(x=>!mz&&/\s2[.)]\s/.test(x)?x.trim():x.replace(/^\s*(?:[-*•–] |\d+[.)] |☐ |\[ \] )/,'').trim()).filter(Boolean),aus=[];
+ if(!zeilen.length)return aus;
+ if(zeilen.length===1&&(raw.length<7||istIdee(raw)))return [{todo:alsTodo5(interpret(raw)),t:raw}];
+ let kopf='',merk={};
+ for(const z of zeilen){
+  if(zeilen.length>1&&!S5.kern(z)){kopf=z.replace(/[:.\s]+$/,'');merk={};continue}
+  if(zeilen.length>1&&!kopf)merk={};
+  const T=S5.zerlege(z);
+  if(T.length<2&&!kopf&&!merk.letzt){aus.push({t:z,todo:alsTodo5(interpret(z)),einzel:true});continue}
+  T.forEach((x,i)=>{const t=kopf&&!i&&merk.day===undefined&&!S5.marken(x.t).some(m=>m.k==='d')?kopf+' '+x.t:x.t;aus.push({t:x.t,todo:teilLesen5({...x,t},merk)})})
+ }
+ return aus.filter(x=>x.todo.text)
+}
+const wann5=o=>[o.rep?Schnell.repText(o.rep):o.day===today?'Heute':o.day===addDays(today,1)?'Morgen':o.day?fmtKurz(o.day):o.pool?'KW '+isoWoche(o.pool):'Offen',o.start!=null?(o.kind&&o.kind!=='Bis'?o.kind+' ':'')+uhr(o.start):o.slot].filter(Boolean).join(' · ');
+
+// Vorschau: jede Zeile lässt sich ändern, verbinden oder weglassen
+function multi5(content,einzeln){
+ const box=el('div','mehr5b'),ta=el('textarea','ta'),out=el('div','batch5'),act=el('div','akt'),bad=el('p','fehler');
+ ta.rows=3;ta.value=content;ta.setAttribute('aria-label','Text mit deinen Todos');
+ let rows=[];
+ const confirm=btn('Hinzufügen',()=>{
+   pruefen();if(confirm.disabled)return;
+   const neu=rows.map(r=>{const o={...r.todo,text:r.todo.text.trim()};if(o.start!=null&&!o.day&&!o.rep)o.day=today;if(o.day)delete o.pool;return neuesItem(o)}),all=[...items,...neu];
+   try{localStorage.setItem(K.items,JSON.stringify({all}))}catch{return toast('Speicher voll')}
+   items=all;saveItems();if(neu.some(r=>r.area!==state.area))state.area=null;
+   ov.schliessen();resetEntry();renderAlles();toast(neu.length+(neu.length===1?' Todo':' Todos')+' hinzugefügt')
+ },'btn primär');
+ function pruefen(){
+   let msg='';
+   rows.forEach(({todo:p},i)=>{
+     if(!p.text.trim()||p.fest&&p.start==null||p.rep&&!p.day||p.bis&&p.bis<p.day)msg='Zeile '+(i+1)+' prüfen';
+     if(p.day&&p.prio&&tagesListe(p.day).filter(x=>x.prio).length+rows.filter(x=>x.todo.day===p.day&&x.todo.prio).length>3)msg='Maximal drei Prioritäten pro Tag'
+   });
    bad.textContent=msg;confirm.disabled=!!msg||!rows.length;confirm.textContent=rows.length+' hinzufügen'
  }
- ta.addEventListener('input',paint);paint();act.append(confirm,btn('Abbrechen',()=>ov.schliessen(),'btn leise'));box.append(ta,out,bad,act);
- const ov=blatt('Aufgaben',box,{cls:'hoch'})
+ function malen(){
+   out.replaceChildren();
+   rows.forEach((r,i)=>{
+     const p=r.todo,z=el('div','bz5'),oben=el('div','bo5'),unten=el('div','bu5'),t=el('input'),d=el('select'),u=el('input');
+     t.type='text';t.value=p.text;t.setAttribute('aria-label','Todo '+(i+1));t.addEventListener('input',()=>{p.text=t.value;pruefen()});
+     const weg=btn('×',()=>{rows.splice(i,1);malen()},'bx5');weg.setAttribute('aria-label','Weglassen: '+p.text);oben.append(t,weg);
+     if(p.rep)unten.append(el('span','bi5','↻ '+Schnell.repText(p.rep)));
+     else{
+       const w=[['','Offen'],[today,'Heute'],[addDays(today,1),'Morgen']];for(let k=2;k<8;k++)w.push([addDays(today,k),fmtKurz(addDays(today,k))]);
+       if(p.day&&!w.some(x=>x[0]===p.day))w.push([p.day,fmtKurz(p.day)]);if(p.pool&&!p.day)w.push(['kw','KW '+isoWoche(p.pool)]);
+       w.forEach(([v,l])=>d.append(new Option(l,v)));d.value=p.day||(p.pool?'kw':'');d.setAttribute('aria-label','Tag');
+       d.addEventListener('change',()=>{if(d.value==='kw')return;p.day=d.value||null;delete p.pool;if(!p.day){delete p.start;u.value=''}pruefen()});unten.append(d)
+     }
+     u.type='time';u.value=p.start!=null?uhr(p.start):'';u.setAttribute('aria-label','Uhrzeit');
+     u.addEventListener('change',()=>{if(u.value){p.start=+u.value.slice(0,2)*60+ +u.value.slice(3);delete p.slot;delete p.pool;if(!p.day){p.day=today;d.value=today}const s=unten.querySelector('.bs5');if(s)s.remove()}else delete p.start;pruefen()});unten.append(u);
+     const info=[p.kind,p.dur?p.dur+' min':'',p.deadline?deadlineLabel(p.deadline):'',p.bis?'bis '+fmtKurz(p.bis):'',p.prio?'★':'',p.area!=='Allgemein'?p.area:'',...(p.labels||[]).map(l=>'@'+l)].filter(Boolean).join(' · ');
+     if(p.slot)unten.append(el('span','bi5 bs5',p.slot));if(info)unten.append(el('span','bi5',info));
+     if(i){const v=btn('↑ verbinden',()=>{const a=rows[i-1].todo;a.text=(a.text.trim()+', '+p.text.trim());if(!a.day&&!a.rep&&p.day)a.day=p.day;if(a.start==null&&p.start!=null&&a.day===p.day){a.start=p.start;delete a.slot}rows.splice(i,1);malen()},'bv5');v.setAttribute('aria-label','Mit dem Todo darüber verbinden: '+p.text);unten.append(v)}
+     z.append(oben,unten);out.append(z)
+   });pruefen()
+ }
+ function paint(){rows=teile5(ta.value);malen()}
+ ta.addEventListener('input',paint);paint();act.append(confirm);
+ if(einzeln)act.append(btn('Als ein Todo',()=>{ov.schliessen();state.einzeln=true;eingabeAbsenden()},'btn leise'));
+ act.append(btn('Abbrechen',()=>ov.schliessen(),'btn leise'));box.append(ta,out,bad,act);
+ const ov=blatt('Passt das so?',box,{cls:'hoch'});if(!window.matchMedia?.('(pointer:coarse)').matches)setTimeout(()=>confirm.focus(),40)
 }
 async function checkUpdate5(){
  try{
@@ -6018,7 +6287,7 @@ function start(){
   themeAnwenden(); aufraeumen();
   installFour();
   $$('.tabs button[data-blick]').forEach(b=>b.addEventListener('click',()=>navFour(b.dataset.blick)));
-  const form=$('#form'); form.addEventListener('submit',e=>{ e.preventDefault(); eingabeAbsenden(); }); $('#neu').addEventListener('input',()=>{overrides=$('#neu').value.trim()?Object.fromEntries(['area','pool','start','day','prio','dur'].filter(k=>overrides[k]!=null).map(k=>[k,overrides[k]])):{};ignoriere=new Set();eingabeLesen()});$('#neu').addEventListener('keydown',e=>{if(e.key==='Escape'){resetEntry();e.target.blur()}});
+  const form=$('#form'); form.addEventListener('submit',e=>{ e.preventDefault(); eingabeAbsenden(); }); $('#neu').addEventListener('input',()=>{overrides=$('#neu').value.trim()?Object.fromEntries(['area','pool','start','day','prio','dur'].filter(k=>overrides[k]!=null).map(k=>[k,overrides[k]])):{};ignoriere=new Set();if(!$('#neu').value.trim())state.einzeln=false;eingabeLesen()});$('#neu').addEventListener('keydown',e=>{if(e.key==='Escape'){resetEntry();e.target.blur()}});
   $('#fab').addEventListener('click',()=>{ const inp=$('#neu'); inp.focus(); });
   renderAlles();
   // Abgleich und Kalender im Hintergrund

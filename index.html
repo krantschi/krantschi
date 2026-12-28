@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.github.com https://*.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://*.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none';">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1290,6 +1290,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 }
 @media(max-width:959px){#meta5 svg{margin:-8px 0 -2px}.toast{bottom:calc(152px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){.ck,.ck:before,.ck path,.ab5,.ab5 *{animation:none!important}}
+
+.warn5{display:flex;flex-direction:column;gap:2px;width:100%;margin:4px 0 12px;padding:12px 16px;border-radius:15px;background:var(--brass-tint);color:var(--ink);text-align:left}.warn5 b{font:650 15.5px var(--ui);color:var(--brass)}.warn5 span{font-size:14.5px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -1321,7 +1323,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 'use strict';
 /* ===== kern.js ===== */
 /* ===================== KERN: Werkzeuge, Speicher, Verschlüsselung, Dialoge ===================== */
-const APP_VERSION="5.15";
+const APP_VERSION="5.16";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -1363,7 +1365,7 @@ function toast(m,zurueck){ let t=$('#toast'); if(!t){ t=el('div','toast'); t.id=
 // Zustand eines Vorhabens merken; der Rückgabewert stellt ihn wieder her
 function merk5(x){
   const alt=JSON.stringify(x), pos=items.indexOf(x), logs=Object.keys(log).filter(d=>log[d]&&log[d][x.id]!==undefined).map(d=>[d,log[d][x.id]]);
-  return ()=>{ const o=byId(x.id), v=JSON.parse(alt); if(o){ Object.keys(o).forEach(k=>delete o[k]); Object.assign(o,v); } else items.splice(pos<0?items.length:pos,0,v);
+  return ()=>{ const o=byId(x.id), v=JSON.parse(alt); if(o){ Object.keys(o).forEach(k=>delete o[k]); Object.assign(o,v); } else { merkeWeg(x.id,true); items.splice(pos<0?items.length:pos,0,v); }
     Object.keys(log).forEach(d=>{ if(log[d]) delete log[d][x.id]; }); logs.forEach(([d,w])=>{ (log[d]??={})[x.id]=w; }); saveItems(); saveLog(); };
 }
 const HAKEN5='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path pathLength="1" d="M6.5 12.6l3.7 3.7 7.3-8.3"/></svg>';
@@ -1497,13 +1499,18 @@ const syncOn=()=>!!(syncCfg&&syncCfg.token&&syncCfg.pw);
 const ghHead=extra=>Object.assign({Authorization:'Bearer '+syncCfg.token,Accept:'application/vnd.github+json'},extra||{});
 function setSyncStatus(t){ syncStatus=t; const e=$('#syncStatus'); if(e) e.textContent=t; }
 // Basis = der letzte Stand, auf den sich beide Geräte geeinigt haben. Lokal, nie im Gist.
-const SYNC_BASE='cz_syncbase'; LOKAL.push(SYNC_BASE);
+const SYNC_BASE='cz_syncbase', SYNC_NEU='cz_syncneu'; LOKAL.push(SYNC_BASE,SYNC_NEU);
 let syncNochmal=false;
 const syncMit=k=>!!k&&((k.startsWith('cz_')&&!LOKAL.includes(k))||ALT_SYNC.includes(k));
 function sammleSync(){ const d={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(syncMit(k)) d[k]=localStorage.getItem(k); } return d; }
 function wendeSyncAn(d){ const alt=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(syncMit(k)) alt.push(k); } alt.forEach(k=>{ if(!(k in d)) localStorage.removeItem(k); }); Object.keys(d).forEach(k=>{ if(localStorage.getItem(k)!==d[k]) localStorage.setItem(k,d[k]); }); }
 const fest=m=>JSON.stringify(Object.keys(m||{}).sort().map(k=>[k,m[k]]));
 function leseBasis(){ try{ return JSON.parse(localStorage.getItem(SYNC_BASE)||'null'); }catch(e){ return null; } }
+// Eben Gesichertes gilt noch nicht als gemeinsam: Schreibt ein anderes Gerät im selben Moment, überschreibt es uns.
+// Jede Fassung nennt darum ihre Vorgänger (spur). Steht unsere darin, hat das andere Gerät unsere Änderungen gekannt.
+function vorgemerkt(){ try{ return JSON.parse(localStorage.getItem(SYNC_NEU)||'null'); }catch(e){ return null; } }
+function bestaetige(body){ const v=vorgemerkt(); if(!v) return; if(body.iv===v.iv||(Array.isArray(body.spur)&&body.spur.includes(v.iv))) setzeBasis(v.stand); localStorage.removeItem(SYNC_NEU); }
+function merkeVor(iv,stand){ try{ localStorage.setItem(SYNC_NEU,JSON.stringify({iv,stand})); }catch(e){ localStorage.removeItem(SYNC_NEU); setzeBasis(stand); } }
 function setzeBasis(m){ try{ localStorage.setItem(SYNC_BASE,JSON.stringify(m)); }catch(e){ localStorage.removeItem(SYNC_BASE); } }
 // Drei-Wege-Zusammenführung: was nur auf einem Gerät geändert wurde, bleibt erhalten.
 // Listen mit id (Aufgaben, Ziele …) werden Eintrag für Eintrag zusammengeführt, Tage und Logs Schlüssel für Schlüssel.
@@ -1514,6 +1521,7 @@ const objekt=x=>x&&typeof x==='object'&&!Array.isArray(x)&&!atom(x);
 const idListe=x=>Array.isArray(x)&&x.length>0&&x.every(e=>e&&typeof e==='object'&&'id' in e);
 function misch3(b,l,r){
   if(gleich(l,r)) return l; if(gleich(l,b)) return r; if(gleich(r,b)) return l;
+  if(!objekt(b)&&objekt(l)&&objekt(r)&&l.id&&l.id===r.id&&!!l.done!==!!r.done) return l.done?l:r;   // ohne gemeinsamen Stand: Erledigt bleibt erledigt
   if(objekt(l)&&objekt(r)){ const B=objekt(b)?b:{}, o={}; new Set([...Object.keys(l),...Object.keys(r)]).forEach(k=>{ const v=misch3(B[k],l[k],r[k]); if(v!==undefined) o[k]=v; }); return o; }
   const li=Array.isArray(l)&&(l.length===0||idListe(l)), ri=Array.isArray(r)&&(r.length===0||idListe(r));
   if(li&&ri&&(idListe(l)||idListe(r))){ const B=new Map((idListe(b)?b:[]).map(e=>[e.id,e])), L=new Map(l.map(e=>[e.id,e])), R=new Map(r.map(e=>[e.id,e]));
@@ -1531,55 +1539,84 @@ function mischeStaende(B,L,R){
 }
 function scheduleSync(k){ if(!syncReady||!syncOn()) return; if(k&&!syncMit(k)) return; clearTimeout(syncTimer); syncTimer=setTimeout(()=>{ syncTimer=null; syncAbgleich(false); },1200); }
 // Sofort sichern, wenn die App in den Hintergrund geht – sonst gehen Änderungen der letzten Sekunden verloren.
-function syncJetztSichern(){ if(!syncReady||!syncOn()) return; const basis=leseBasis(); if(syncTimer||!basis||fest(sammleSync())!==fest(basis)){ clearTimeout(syncTimer); syncTimer=null; syncAbgleich(false); } }
+function syncJetztSichern(){ if(!syncReady||!syncOn()) return; const basis=vorgemerkt()?.stand||leseBasis(); if(syncTimer||!basis||fest(sammleSync())!==fest(basis)){ clearTimeout(syncTimer); syncTimer=null; syncAbgleich(false); } }
 async function findGist(){
   try{ const r=await fetch(GH_API+'/gists?per_page=100',{headers:ghHead(),cache:'no-store'}); if(!r.ok) return {ok:false,status:r.status};
-    const list=(await r.json()||[]).filter(x=>x.description===GIST_DESC||(x.files&&x.files[GIST_FILE]));
-    list.sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));   // bei mehreren: der zuletzt benutzte
-    return {ok:true,id:list[0]?list[0].id:null,anzahl:list.length}; }catch(e){ return {ok:false,net:true}; }
+    const list=(await r.json()||[]).filter(x=>!(syncCfg.tot||[]).includes(x.id)&&(x.description===GIST_DESC||(x.files&&x.files[GIST_FILE])));
+    // Gibt es mehrere, nehmen alle Geräte dieselbe: die älteste, die in den letzten 14 Tagen benutzt wurde
+    const neu=list.reduce((m,x)=>Math.max(m,Date.parse(x.updated_at)||0),0), aktiv=list.filter(x=>(Date.parse(x.updated_at)||0)>=neu-14*864e5);
+    aktiv.sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at))||String(a.id).localeCompare(String(b.id)));
+    return {ok:true,id:aktiv[0]?aktiv[0].id:null,anzahl:aktiv.length}; }catch(e){ return {ok:false,net:true}; }
 }
+// Gelöschtes 60 Tage lang merken (nur die Kennung), damit es kein anderes Gerät zurückbringt
+const WEG_KEY='cz_weg';
+function merkeWeg(id,doch){ const w=read(WEG_KEY,{})||{}, alt=Date.now()-60*864e5; Object.keys(w).forEach(k=>{ if(!(w[k]>alt)) delete w[k]; }); if(doch) delete w[id]; else w[id]=Date.now(); write(WEG_KEY,w); }
+function ohneGeloeschte(d){ try{ const w=JSON.parse(d[WEG_KEY]||'{}'), it=JSON.parse(d[K.items]||'null'); if(!it||!Array.isArray(it.all)) return d; const all=it.all.filter(x=>!w[x.id]); return all.length===it.all.length?d:{...d,[K.items]:JSON.stringify({...it,all})}; }catch(e){ return d; } }
+async function gistInhalt(id){
+  const r=await fetch(GH_API+'/gists/'+id,{headers:ghHead(),cache:'no-store'}); if(!r.ok) return {status:r.status};
+  const g=await r.json(), f=g.files&&g.files[GIST_FILE]; if(!f) return {status:200};
+  let content=f.content; if(f.truncated&&f.raw_url){ const rr=await fetch(f.raw_url,{cache:'no-store'}); if(!rr.ok) return {status:rr.status}; content=await rr.text(); }
+  return {status:200,body:JSON.parse(content)};
+}
+// Prüft beim Start, beim Abgleich von Hand und alle zehn Minuten, ob sich die Geräte auf zwei Dateien verteilt haben
+let gistGeprueft=0;
+async function gistVereinen(force){
+  if(!syncCfg.gist||(!force&&Date.now()-gistGeprueft<6e5)) return; const f=await findGist(); if(!f.ok) return; gistGeprueft=Date.now();
+  if(!f.id||f.id===syncCfg.gist) return;
+  const x=await gistInhalt(f.id); if(!x.body) return; try{ await decWith(syncCfg.pw,unb64(x.body.salt),x.body); }catch(e){ return; }   // fremdes Passwort: nicht anfassen
+  syncCfg.gist=f.id; delete syncCfg.lastIv; delete syncCfg.salt; localStorage.removeItem(SYNC_BASE); localStorage.removeItem(SYNC_NEU); write(K.sync,syncCfg);
+}
+// Klappt der Abgleich nicht, steht es auf „Heute“ statt nur in den Einstellungen
+function syncWarnung(){
+  if(!syncOn()) return ''; const st=syncCfg.fehler||'';
+  if(st==='Token prüfen') return 'GitHub-Token ist ungültig oder abgelaufen'; if(/^Passwort/.test(st)) return 'Abgleich-Passwort ist auf diesem Gerät anders'; if(/^Fehler (?:403|429)/.test(st)) return 'GitHub nimmt gerade nichts an oder dem Token fehlt „gist“'; if(st) return 'klappt gerade nicht ('+st+')';
+  return syncCfg.lastAt&&Date.now()-Date.parse(syncCfg.lastAt)>864e5?'seit über einem Tag nicht gelungen':'';
+}
+function syncMerke(st,fehler){ const vor=syncWarnung(), neu=fehler&&st!=='offline'?st:''; if((syncCfg.fehler||'')!==neu&&!(fehler&&st==='offline')){ if(neu) syncCfg.fehler=neu; else delete syncCfg.fehler; write(K.sync,syncCfg); } if(syncWarnung()!==vor&&state.blick==='tag'&&!state.ritual&&!beschaeftigt()) renderTag(); }
 // Ein Abgleich = holen, zusammenführen, sichern. Ersetzt das frühere „neuester gewinnt“.
 // Solange geschrieben, gezeichnet oder ein Blatt bearbeitet wird, baut der Abgleich die Ansicht nicht um
-function beschaeftigt(){ const a=document.activeElement; return !!(skOffen||tfOffen||document.querySelector('.blatt-ov')||document.body.classList.contains('zieht')||(a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(?:checkbox|radio|range|button|submit)$/.test(a.type))))); }
+function beschaeftigt(){ let a=document.activeElement; if(a&&a.id==='neu') a=null; return !!(skOffen||tfOffen||document.querySelector('.blatt-ov')||document.body.classList.contains('zieht')||(a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(?:checkbox|radio|range|button|submit)$/.test(a.type))))); }
 async function syncAbgleich(force){
   if(!syncOn()) return 'aus';
-  if(!force&&document.visibilityState!=='hidden'&&beschaeftigt()){ clearTimeout(syncTimer); syncTimer=setTimeout(()=>{ syncTimer=null; syncAbgleich(false); },12000); return 'busy'; }
+  if(!force&&document.visibilityState!=='hidden'&&beschaeftigt()){ clearTimeout(syncTimer); syncTimer=setTimeout(()=>{ syncTimer=null; syncAbgleich(false); },5000); return 'busy'; }
   if(syncBusy){ syncNochmal=true; return 'busy'; }
   syncBusy=true; setSyncStatus('gleicht ab …');
-  const fertig=(st,r)=>{ setSyncStatus(st); syncBusy=false; if(syncNochmal){ syncNochmal=false; setTimeout(()=>syncAbgleich(false),300); } return r; };
+  const fertig=(st,r)=>{ setSyncStatus(st); syncBusy=false; if(r!=='wartet') syncMerke(st,r==='error'); if(syncNochmal){ syncNochmal=false; setTimeout(()=>syncAbgleich(false),300); } return r; };
   try{
+    await gistVereinen(force);
     if(!syncCfg.gist){ const f=await findGist(); if(!f.ok) return fertig(f.net?'offline':f.status===401?'Token prüfen':'Fehler '+f.status,'error');
-      if(f.id){ syncCfg.gist=f.id; syncCfg.gists=f.anzahl; write(K.sync,syncCfg); } }
-    const lokal=sammleSync(), basis=leseBasis();
-    let remote=null, rbody=null;
+      if(f.id){ syncCfg.gist=f.id; syncCfg.gists=f.anzahl; delete syncCfg.vermisst; gistGeprueft=Date.now(); write(K.sync,syncCfg); }
+      // Eben gelöscht (Verlauf löschen auf einem anderen Gerät): kurz warten, bis dort die neue Datei steht
+      else if(!force&&syncCfg.vermisst&&Date.now()-syncCfg.vermisst<9e4){ clearTimeout(syncTimer); syncTimer=setTimeout(()=>{ syncTimer=null; syncAbgleich(false); },8000); return fertig('wartet','wartet'); } }
+    let basis=leseBasis(), remote=null, rbody=null, spur=[];
     if(syncCfg.gist){
-      const r=await fetch(GH_API+'/gists/'+syncCfg.gist,{headers:ghHead(),cache:'no-store'});
-      if(r.status===404){ delete syncCfg.gist; delete syncCfg.lastIv; write(K.sync,syncCfg); syncBusy=false; return syncAbgleich(force); }
-      if(!r.ok) return fertig(r.status===401?'Token prüfen':'Fehler '+r.status,'error');
-      const g=await r.json(); const f=g.files&&g.files[GIST_FILE];
-      if(f){ let content=f.content; if(f.truncated&&f.raw_url){ const rr=await fetch(f.raw_url,{cache:'no-store'}); content=await rr.text(); }
-        const body=JSON.parse(content);
+      const x=await gistInhalt(syncCfg.gist);
+      if(x.status===404){ syncCfg.tot=[...(syncCfg.tot||[]),syncCfg.gist].slice(-12); syncCfg.vermisst=Date.now(); delete syncCfg.gist; delete syncCfg.lastIv; write(K.sync,syncCfg); syncBusy=false; return syncAbgleich(force); }
+      if(x.status!==200) return fertig(x.status===401?'Token prüfen':'Fehler '+x.status,'error');
+      const body=x.body;
+      if(body){ bestaetige(body); basis=leseBasis(); spur=[...(Array.isArray(body.spur)?body.spur:[]),body.iv].slice(-24);
         if(body.iv!==syncCfg.lastIv||!basis){
           let plain; try{ plain=await decWith(syncCfg.pw,unb64(body.salt),body); }catch(e){ return fertig('Passwort passt nicht zum Gist','error'); }
           remote=JSON.parse(plain); rbody=body; } }
     }
+    const lokal=sammleSync();   // erst jetzt lesen: was während des Holens dazukam, zählt mit
     // Zusammenführen, falls das andere Gerät inzwischen etwas gesichert hat
     let stand=lokal;
-    if(remote){ stand=mischeStaende(basis,lokal,remote); syncCfg.lastIv=rbody.iv; if(rbody.salt) syncCfg.salt=rbody.salt; }
+    if(remote){ stand=ohneGeloeschte(mischeStaende(basis,lokal,remote)); syncCfg.lastIv=rbody.iv; if(rbody.salt) syncCfg.salt=rbody.salt; }
     if(fest(stand)!==fest(lokal)){ wendeSyncAn(stand); ladeAlles(); renderAlles(); }
     const imGist=remote||basis;
     if(force||!syncCfg.gist||!imGist||fest(stand)!==fest(imGist)){
       let salt; if(syncCfg.salt) salt=unb64(syncCfg.salt); else { salt=window.crypto.getRandomValues(new Uint8Array(16)); syncCfg.salt=b64(salt); }
       const enc=await encWith(syncCfg.pw,salt,JSON.stringify(stand));
-      const body={v:3,app:'centrala',updatedAt:new Date().toISOString(),salt:b64(salt),iv:enc.iv,ct:enc.ct,it:enc.it};
+      const body={v:3,app:'centrala',spur,updatedAt:new Date().toISOString(),salt:b64(salt),iv:enc.iv,ct:enc.ct,it:enc.it};
       const payload={description:GIST_DESC,files:{}}; payload.files[GIST_FILE]={content:JSON.stringify(body)};
       let url=GH_API+'/gists', method='POST'; if(syncCfg.gist){ url+='/'+syncCfg.gist; method='PATCH'; } else payload.public=false;
       const r=await fetch(url,{method,headers:ghHead({'Content-Type':'application/json'}),body:JSON.stringify(payload),keepalive:JSON.stringify(payload).length<60000});
       if(!r.ok){ write(K.sync,syncCfg); return fertig(r.status===401?'Token prüfen':'Fehler '+r.status,'error'); }
-      try{ const j=await r.json(); if(j&&j.id&&!syncCfg.gist) syncCfg.gist=j.id; }catch(e){}
-      syncCfg.lastIv=body.iv;
-    }
-    setzeBasis(stand); syncCfg.lastAt=new Date().toISOString(); delete syncCfg.lastAppliedAt; write(K.sync,syncCfg);
+      try{ const j=await r.json(); if(j&&j.id&&!syncCfg.gist){ syncCfg.gist=j.id; delete syncCfg.vermisst; gistGeprueft=0; } }catch(e){}
+      syncCfg.lastIv=body.iv; if(remote) setzeBasis(remote); merkeVor(body.iv,stand);
+    } else setzeBasis(stand);
+    syncCfg.lastAt=new Date().toISOString(); delete syncCfg.lastAppliedAt; write(K.sync,syncCfg);
     setTimeout(()=>widgetSchreiben(false),50);
     return fertig('aktuell',remote?'merged':'ok');
   }catch(e){ return fertig(navigator.onLine===false?'offline':'Abgleich fehlgeschlagen','error'); }
@@ -1903,7 +1940,7 @@ const saveSchatz=()=>write(K.schatz,schatz);
 
 function neuesItem(o){ return Object.assign({id:uid(),text:'',day:today,created:new Date().toISOString()},o||{}); }
 function addItem(o){ const it=neuesItem(o); items.push(it); saveItems(); return it; }
-function delItem(id){ items=items.filter(x=>x.id!==id); Object.keys(log).forEach(d=>{ if(log[d]&&log[d][id]!==undefined) delete log[d][id]; }); saveItems(); saveLog(); }
+function delItem(id){ merkeWeg(id); items=items.filter(x=>x.id!==id); Object.keys(log).forEach(d=>{ if(log[d]&&log[d][id]!==undefined) delete log[d][id]; }); saveItems(); saveLog(); }
 const byId=id=>items.find(x=>x.id===id);
 
 // Fällt ein wiederkehrendes Vorhaben auf den Tag D?
@@ -1982,6 +2019,8 @@ async function verlaufLoeschen(){
   try{
     const l=await fetch(GH_API+'/gists?per_page=100',{headers:ghHead(),cache:'no-store'}); if(!l.ok) throw 0;
     const weg=(await l.json()).filter(g=>[GIST_DESC,WIDGET_DESC,'heute-tracker-sync'].includes(g.description)); let ok=true;
+    localStorage.removeItem(SYNC_NEU);
+    syncCfg.tot=[...(syncCfg.tot||[]),...weg.map(g=>g.id)].slice(-12);
     for(const g of weg){ const d=await fetch(GH_API+'/gists/'+g.id,{method:'DELETE',headers:ghHead()}); if(!d.ok&&d.status!==404) ok=false; }
     delete syncCfg.gist; delete syncCfg.lastIv; write(K.sync,syncCfg); delete cfg.widgetGist; widgetZuletzt=''; saveCfg();
     const neu=await syncAbgleich(true); if(!['ok','merged'].includes(neu)) throw 0; if(cfg.widget){ cfg.widgetV=2; saveCfg(); await widgetSchreiben(true); await syncAbgleich(false); }
@@ -2464,6 +2503,7 @@ function renderTag(){halteHoehe();
   root.append(btn('‹ Tagesplan',()=>goDate(D),'chip'));const k=el('div','jetzt');k.id='jetzt';root.append(k);renderJetzt(k);return
  }
  tools4(root,['Übersicht','Zeitplan','Liste'],mode,i=>{cfg.dayMode=i;saveCfg();renderTag()},D!==today?btn('Heute',()=>goDate(today),'zurueck5'):null);
+ {const warn=D===today&&syncWarnung();if(warn){const b=btn('',()=>zeige('mehr'),'warn5');b.append(el('b','','Abgleich steht'),el('span','',warn));root.append(b)}}
  if(mode===0){
  const prayer=btn('',()=>lesungOeffnen(D),'readbar');prayer.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>';prayer.append(el('span','',tagText(D,'readDone')?'Tageslesungen ✓':'Tageslesungen'),el('small','',(cfg.readLang||'de').toUpperCase()+'   ›'));root.append(prayer);
  if(istHeute())hoerZeile(root);
@@ -5791,7 +5831,7 @@ async function syncEinrichten(){
   const f=el('div','editor'); f.append(el('p','notiz','Ein privater GitHub-Gist trägt die Daten – verschlüsselt mit einem Passwort, das nur du kennst. Auf jedem Gerät dasselbe Token und dasselbe Passwort eintragen.'));
   const tok=el('input'); tok.type='password'; tok.placeholder='GitHub-Token (gist)'; tok.value=syncCfg&&syncCfg.token||''; const l1=el('label','','Token'); l1.append(tok);
   const pw=el('input'); pw.type='password'; pw.placeholder='Abgleich-Passwort'; pw.value=syncCfg&&syncCfg.pw||''; const l2=el('label','','Passwort'); l2.append(pw); f.append(l1,l2);
-  const akt=el('div','akt'); akt.append(btn('Speichern und abgleichen',async()=>{ if(!tok.value.trim()||!pw.value){ toast('Token und Passwort nötig.'); return; } syncCfg=Object.assign({},syncCfg||{},{token:tok.value.trim(),pw:pw.value}); delete syncCfg.gist; delete syncCfg.lastAppliedAt; delete syncCfg.lastIv; delete syncCfg.salt; write(K.sync,syncCfg); localStorage.removeItem(SYNC_BASE); ov.schliessen(); setSyncStatus('prüft …'); const r=await syncAbgleich(true); toast(r==='error'?'Abgleich: '+syncStatus:'Abgleich eingerichtet.'); renderMehr(); },'btn primär')); f.append(akt);
+  const akt=el('div','akt'); akt.append(btn('Speichern und abgleichen',async()=>{ if(!tok.value.trim()||!pw.value){ toast('Token und Passwort nötig.'); return; } syncCfg=Object.assign({},syncCfg||{},{token:tok.value.trim(),pw:pw.value}); delete syncCfg.gist; delete syncCfg.lastAppliedAt; delete syncCfg.lastIv; delete syncCfg.salt; delete syncCfg.fehler; delete syncCfg.tot; delete syncCfg.vermisst; write(K.sync,syncCfg); localStorage.removeItem(SYNC_BASE); localStorage.removeItem(SYNC_NEU); ov.schliessen(); setSyncStatus('prüft …'); const r=await syncAbgleich(true); toast(r==='error'?'Abgleich: '+syncStatus:'Abgleich eingerichtet.'); renderMehr(); },'btn primär')); f.append(akt);
   const ov=blatt('Abgleich',f);
 }
 async function passwortAendern(){
@@ -6496,7 +6536,8 @@ function start(){
   // Abgleich und Kalender im Hintergrund
   syncReady=true; if(syncOn()){ setSyncStatus('bereit'); syncAbgleich(false); }
   addEventListener('pagehide',syncJetztSichern);
-  setInterval(()=>{ if(document.visibilityState==='visible'&&syncOn()&&!syncTimer) syncAbgleich(false); },90*1000);
+  setInterval(()=>{ if(document.visibilityState==='visible'&&syncOn()&&!syncTimer) syncAbgleich(false); },45*1000);
+  { let zuletzt=0; const jetzt=()=>{ if(!syncOn()||Date.now()-zuletzt<8000) return; zuletzt=Date.now(); syncAbgleich(false); }; addEventListener('focus',jetzt); addEventListener('online',jetzt); addEventListener('blur',()=>{ if(syncTimer) syncJetztSichern(); }); }
   setTimeout(()=>ladeKalender(false),800);
   setInterval(uhrzeitPruefen,60*1000);
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'){ if(metaZu5) metaZu5(); state.zuMalen=state.zuMalen||offen.size>0; offen.clear(); $$('.k5.anti5k').forEach(e=>{ e.classList.remove('anti5k'); const p=e.querySelector('.rueck5 p'); if(p) p.textContent=''; }); syncJetztSichern(); return; } if(document.visibilityState==='visible'){ if(state.zuMalen){ state.zuMalen=false; setTimeout(renderAlles,30); } uhrzeitPruefen(); if(syncOn()) syncAbgleich(false); ladeKalender(false); if(state.blick==='tag'&&!state.ritual) renderTag(); } });
